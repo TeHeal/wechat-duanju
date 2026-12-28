@@ -1,0 +1,63 @@
+@import '../../styles/mixins.scss';
+
+// 页面底色和顶部光晕来自 app.scss 的 page，这里不再铺背景，保持"通透"
+
+.mine__profile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--page-gutter) var(--space-6);
+  @include pressable;
+}
+
+.mine__profile.is-pressed {
+  transform: scale(var(--scale-pressed));
+}
+
+.mine__who {
+  flex: 1;
+  min-width: 0;
+}
+
+.mine__name {
+  font-size: var(--font-title);
+  font-weight: var(--weight-bold);
+  @include ellipsis;
+}
+
+.mine__sub {
+  margin-top: 4rpx;
+  font-size: var(--font-caption);
+  color: var(--color-text-3);
+  @include ellipsis;
+}
+
+// 玻璃小胶囊：提示可编辑，又不遮住光晕
+.mine__edit {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 8rpx var(--space-2);
+  border-radius: var(--radius-pill);
+  @include glass;
+  box-shadow: inset 0 0 0 1rpx var(--glass-border), var(--shadow-soft);
+  font-size: var(--font-caption);
+  color: var(--color-text-2);
+}
+
+.mine__cards {
+  display: flex;
+  gap: var(--space-2);
+  padding: 0 var(--page-gutter);
+}
+
+.mine__card {
+  flex: 1;
+  min-width: 0;
+}
+
+.mine__group {
+  margin: var(--space-3) var(--page-gutter) 0;
+  overflow: hidden;
+  @include card;
+}

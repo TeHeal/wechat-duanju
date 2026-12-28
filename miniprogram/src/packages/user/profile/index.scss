@@ -1,0 +1,66 @@
+@import '../../../styles/mixins.scss';
+
+// 页面底色和顶部光晕来自 app.scss 的 page，这里不再铺背景
+
+.profile {
+  padding: var(--space-6) var(--page-gutter);
+}
+
+.profile__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--space-8);
+}
+
+.profile__avatar {
+  @include reset-button;
+  @include pressable;
+  border-radius: 50%;
+  overflow: visible;
+}
+
+.profile__avatar.is-pressed {
+  transform: scale(var(--scale-pressed));
+}
+
+.profile__tip {
+  margin-top: var(--space-3);
+  font-size: var(--font-caption);
+  color: var(--color-text-3);
+}
+
+.profile__field {
+  display: flex;
+  align-items: center;
+  height: 112rpx;
+  padding: 0 var(--space-4);
+  @include card;
+}
+
+.profile__label {
+  width: 120rpx;
+  font-size: var(--font-body);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-2);
+}
+
+.profile__input {
+  flex: 1;
+  font-size: var(--font-body);
+  color: var(--color-text-1);
+}
+
+.profile__placeholder {
+  color: var(--color-text-4);
+}
+
+.profile__hint {
+  margin: var(--space-2) var(--space-4) 0;
+  font-size: var(--font-caption);
+  color: var(--color-text-4);
+}
+
+.profile__actions {
+  margin-top: var(--space-8);
+}

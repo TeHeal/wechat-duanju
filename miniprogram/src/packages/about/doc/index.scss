@@ -1,0 +1,56 @@
+@import '../../../styles/mixins.scss';
+
+.doc {
+  min-height: 100vh;
+  padding: var(--space-3) var(--page-gutter) calc(var(--space-8) + var(--safe-bottom));
+  box-sizing: border-box;
+}
+
+// 正文放在白色大圆角卡片里，长文阅读行高放宽
+.doc__body {
+  @include card(var(--radius-xl));
+  padding: var(--space-6) var(--space-4);
+  font-size: var(--font-body);
+  line-height: 1.8;
+  color: var(--color-text-2);
+}
+
+// 引言：品牌浅底提示块
+.doc__intro {
+  padding: var(--space-3);
+  border-radius: var(--radius-m);
+  font-size: var(--font-caption);
+  line-height: 1.75;
+  color: var(--color-text-2);
+  background: var(--gradient-brand-wash);
+}
+
+.doc__section {
+  margin-top: var(--space-6);
+}
+
+// 小标题左侧一条品牌渐变竖线
+.doc__title {
+  position: relative;
+  margin-bottom: var(--space-2);
+  padding-left: var(--space-3);
+  font-size: var(--font-headline);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-1);
+}
+
+.doc__title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6rpx;
+  height: 28rpx;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-brand);
+  transform: translateY(-50%);
+}
+
+.doc__para + .doc__para {
+  margin-top: var(--space-2);
+}

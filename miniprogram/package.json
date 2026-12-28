@@ -1,0 +1,29 @@
+{
+  "name": "duanju-miniprogram",
+  "version": "0.1.6",
+  "private": true,
+  "description": "短剧小程序（原生 + TypeScript）。Node 只用于开发检查，不进代码包。",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tests/tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "gen:api": "openapi-typescript ../api/openapi.yaml -o typings/api.gen.d.ts",
+    "e2e": "node e2e/screenshots.mjs",
+    "gen:icons": "node scripts/gen-icons.mjs",
+    "upload": "node scripts/upload.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "miniprogram-api-typings": "5.3.2",
+    "miniprogram-automator": "0.13.0",
+    "miniprogram-ci": "2.1.31",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
+  }
+}

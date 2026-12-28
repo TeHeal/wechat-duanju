@@ -1,0 +1,108 @@
+@import '../../styles/mixins.scss';
+
+// 不铺白底，透出页面顶部的光晕
+.search {
+  min-height: 100vh;
+}
+
+.search__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--page-gutter) var(--space-2);
+}
+
+.search__box {
+  flex: 1;
+  min-width: 0;
+}
+
+.search__go {
+  font-size: var(--font-body);
+  font-weight: var(--weight-medium);
+  color: var(--color-primary);
+}
+
+.search__go.is-pressed {
+  opacity: var(--opacity-pressed);
+}
+
+.search__result {
+  padding-top: var(--space-2);
+}
+
+.block {
+  padding: var(--space-3) var(--page-gutter) var(--space-1);
+}
+
+.block__action {
+  padding: var(--space-1);
+  color: var(--color-text-3);
+}
+
+.block__action.is-pressed {
+  opacity: var(--opacity-pressed);
+}
+
+.block__fire {
+  display: flex;
+}
+
+.history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.history__text {
+  display: block;
+  max-width: 280rpx;
+  @include ellipsis;
+}
+
+// 热搜榜：白色圆角卡片
+.hot {
+  padding: var(--space-1) 0;
+  @include card;
+  overflow: hidden;
+}
+
+.hot__item {
+  display: flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+}
+
+.hot__item.is-pressed {
+  background: var(--color-surface-pressed);
+}
+
+.hot__rank {
+  flex-shrink: 0;
+  width: 56rpx;
+}
+
+.hot__title {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--space-1);
+  font-size: var(--font-body);
+  color: var(--color-text-1);
+  @include ellipsis;
+}
+
+.hot__badge {
+  flex-shrink: 0;
+  display: flex;
+  margin-left: var(--space-1);
+}
+
+.hot__heat {
+  flex-shrink: 0;
+  width: 120rpx;
+  margin-left: var(--space-2);
+  text-align: right;
+  font-size: var(--font-caption);
+  color: var(--color-text-3);
+  @include tabular;
+}

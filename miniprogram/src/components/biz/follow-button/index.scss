@@ -1,0 +1,48 @@
+.follow-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  min-width: 88rpx;
+  font-size: var(--font-tag);
+  color: var(--color-text-2);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.follow-button.is-pressed {
+  transform: scale(0.9);
+}
+
+.follow-button.is-on {
+  color: var(--color-primary);
+}
+
+.follow-button__icon {
+  display: flex;
+}
+
+.follow-button__icon.is-pop {
+  animation: follow-pop 400ms var(--ease-spring);
+}
+
+@keyframes follow-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.follow-button.is-immersive {
+  font-size: var(--font-caption);
+  color: var(--immersive-text-1);
+  text-shadow: 0 2rpx 8rpx var(--color-glass-dark);
+}
+
+.follow-button.is-immersive.is-on {
+  color: var(--color-primary);
+}

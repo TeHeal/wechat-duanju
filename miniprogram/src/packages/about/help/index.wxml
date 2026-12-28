@@ -1,0 +1,30 @@
+<view class="help">
+  <ui-nav-bar title="客服与帮助" />
+  <view class="help__body">
+    <ui-section-header title="常见问题" hint="点开查看答案" />
+    <view class="faqs">
+      <view wx:for="{{faqs}}" wx:key="q" class="faq {{open === index ? 'is-open' : ''}}">
+        <ui-cell
+          icon="{{item.icon}}"
+          icon-tone="{{item.tone}}"
+          title="{{item.q}}"
+          arrow="{{false}}"
+          data-i="{{index}}"
+          bind:press="onToggle"
+        >
+          <view class="faq__arrow"><ui-icon name="chevron-right" size="32rpx" /></view>
+        </ui-cell>
+        <view wx:if="{{open === index}}" class="faq__a">{{item.a}}</view>
+      </view>
+    </view>
+    <view class="help__tip">没找到答案？直接问在线客服</view>
+  </view>
+  <ui-action-bar>
+    <view class="help__contact">
+      <ui-button type="primary" size="l" block open-type="contact">
+        <ui-icon name="service" size="36rpx" />
+        <text>联系在线客服</text>
+      </ui-button>
+    </view>
+  </ui-action-bar>
+</view>

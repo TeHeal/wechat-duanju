@@ -1,0 +1,23 @@
+<view class="settings">
+  <ui-nav-bar title="设置" />
+  <view class="settings__body">
+    <ui-section-header title="存储" />
+    <view class="settings__group">
+      <ui-cell icon="search" icon-tone="accent" title="清除搜索历史" desc="搜索页里记录的关键词" bind:press="onClearSearch" />
+      <ui-cell icon="trash" icon-tone="primary" title="清除缓存" desc="不影响已购剧集和泡泡" value="{{cacheText}}" bind:press="onClearCache" />
+    </view>
+
+    <ui-section-header title="协议与隐私" />
+    <view class="settings__group">
+      <ui-cell icon="doc" icon-tone="neutral" title="用户协议" data-doc="agreement" bind:press="openDoc" />
+      <ui-cell icon="lock" icon-tone="neutral" title="隐私政策" data-doc="privacy" bind:press="openDoc" />
+      <ui-cell icon="mine" icon-tone="neutral" title="未成年人保护说明" data-doc="minor" bind:press="openDoc" />
+    </view>
+
+    <ui-section-header title="关于" />
+    <view class="settings__group">
+      <ui-cell icon="setting" icon-tone="neutral" title="版本" value="{{version}}" arrow="{{false}}" />
+    </view>
+  </view>
+  <view class="settings__footer">{{name}} · {{operator}}</view>
+</view>

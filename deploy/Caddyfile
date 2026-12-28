@@ -1,0 +1,18 @@
+# 自动申请并续期 HTTPS 证书（域名必须已备案并解析到本机，80/443 可访问）。
+{$DOMAIN} {
+	encode zstd gzip
+
+	# 接口与上传的文件（头像、封面）都由后端提供
+	reverse_proxy server:8088 {
+		header_up X-Real-IP {remote_host}
+	}
+
+	# 上传文件可以长时间缓存（文件名带内容哈希）
+	@files path /files/*
+	header @files Cache-Control "public, max-age=604800"
+
+	log {
+		output stdout
+		format json
+	}
+}

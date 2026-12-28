@@ -1,0 +1,15 @@
+<button
+  class="ui-button ui-button--{{type}} ui-button--{{size}} {{block ? 'is-block' : ''}} {{disabled ? 'is-disabled' : ''}} {{loading ? 'is-loading' : ''}}"
+  hover-class="{{disabled || loading ? 'none' : 'is-pressed'}}"
+  open-type="{{disabled || loading ? '' : openType}}"
+  aria-disabled="{{disabled || loading}}"
+  bindtap="onTap"
+  bindchooseavatar="onChooseAvatar"
+  bindgetphonenumber="onGetPhoneNumber"
+  bindcontact="onContact"
+>
+  <view class="ui-button__content"><slot /></view>
+  <view wx:if="{{loading}}" class="ui-button__spinner">
+    <ui-spinner inherit size="s" delay="{{0}}" />
+  </view>
+</button>

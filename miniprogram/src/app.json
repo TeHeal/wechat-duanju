@@ -1,0 +1,155 @@
+{
+  "pages": [
+    "pages/feed/index",
+    "pages/theater/index",
+    "pages/follow/index",
+    "pages/mine/index"
+  ],
+  "subPackages": [
+    {
+      "root": "packages/user",
+      "name": "user",
+      "pages": [
+        "profile/index"
+      ]
+    },
+    {
+      "root": "packages/drama",
+      "name": "drama",
+      "pages": [
+        "detail/index"
+      ]
+    },
+    {
+      "root": "packages/search",
+      "name": "search",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "packages/wallet",
+      "name": "wallet",
+      "pages": [
+        "recharge/index",
+        "txns/index"
+      ]
+    },
+    {
+      "root": "packages/member",
+      "name": "member",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "packages/about",
+      "name": "about",
+      "pages": [
+        "doc/index",
+        "help/index",
+        "settings/index"
+      ]
+    },
+    {
+      "root": "packages/dev",
+      "name": "dev",
+      "pages": [
+        "components/index"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "短剧",
+    "backgroundColor": "#fbf6f8",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#9a8a91",
+    "selectedColor": "#ff5c8a",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/feed/index",
+        "text": "推荐"
+      },
+      {
+        "pagePath": "pages/theater/index",
+        "text": "剧场"
+      },
+      {
+        "pagePath": "pages/follow/index",
+        "text": "追剧"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "usingComponents": {
+    "ui-icon": "/components/base/ui-icon/index",
+    "ui-spinner": "/components/base/ui-spinner/index",
+    "ui-button": "/components/base/ui-button/index",
+    "ui-empty": "/components/base/ui-empty/index",
+    "ui-error": "/components/base/ui-error/index",
+    "ui-image": "/components/base/ui-image/index",
+    "ui-list-footer": "/components/base/ui-list-footer/index",
+    "ui-cell": "/components/base/ui-cell/index",
+    "ui-nav-bar": "/components/base/ui-nav-bar/index",
+    "ui-sheet": "/components/base/ui-sheet/index",
+    "ui-tabs": "/components/base/ui-tabs/index",
+    "charge-dialog": "/player/charge-dialog/index",
+    "ui-tag": "/components/base/ui-tag/index",
+    "ui-chip": "/components/base/ui-chip/index",
+    "ui-section-header": "/components/base/ui-section-header/index",
+    "ui-avatar": "/components/base/ui-avatar/index",
+    "ui-action-bar": "/components/base/ui-action-bar/index",
+    "ui-skeleton": "/components/base/ui-skeleton/index",
+    "ui-state": "/components/base/ui-state/index",
+    "ui-search-bar": "/components/base/ui-search-bar/index",
+    "ui-notes": "/components/base/ui-notes/index",
+    "ui-rank-badge": "/components/base/ui-rank-badge/index"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "preloadRule": {
+    "pages/theater/index": {
+      "network": "all",
+      "packages": [
+        "drama",
+        "search"
+      ]
+    },
+    "pages/mine/index": {
+      "network": "all",
+      "packages": [
+        "wallet",
+        "member"
+      ]
+    },
+    "pages/feed/index": {
+      "network": "all",
+      "packages": [
+        "drama",
+        "wallet",
+        "member"
+      ]
+    }
+  },
+  "plugins": {
+    "playlet-plugin": {
+      "version": "latest",
+      "provider": "wx94a6522b1d640c3b",
+      "genericsImplementation": {
+        "playlet": {
+          "charge-dialog": "/player/charge-dialog/index"
+        }
+      }
+    }
+  }
+}

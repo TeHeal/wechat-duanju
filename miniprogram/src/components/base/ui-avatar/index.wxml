@@ -1,0 +1,7 @@
+<view class="ui-avatar {{ring ? 'has-ring' : ''}}" style="width:{{size}};height:{{size}}">
+  <view class="ui-avatar__inner">
+    <image wx:if="{{src}}" class="ui-avatar__img" src="{{src}}" mode="aspectFill" />
+    <ui-icon wx:else name="mine-fill" size="56%" />
+  </view>
+  <view wx:if="{{editable}}" class="ui-avatar__edit"><ui-icon name="edit" size="24rpx" /></view>
+</view>

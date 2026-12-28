@@ -1,0 +1,46 @@
+<view class="tab-page mine">
+  <ui-nav-bar transparent back="{{false}}" />
+
+  <!-- 用户区：透明底，直接露出页面顶部光晕 -->
+  <view class="mine__profile" hover-class="is-pressed" hover-stay-time="80" bindtap="openProfile" aria-role="button" aria-label="编辑头像昵称">
+    <ui-avatar src="{{avatar}}" size="136rpx" ring />
+    <view class="mine__who">
+      <view class="mine__name">{{nickname || '追剧新朋友'}}</view>
+      <view class="mine__sub">{{nickname ? '点这里修改头像和昵称' : '设置头像和昵称，追剧更有仪式感 ✨'}}</view>
+    </view>
+    <view class="mine__edit"><ui-icon name="edit" size="26rpx" /><text>编辑</text></view>
+  </view>
+
+  <view class="mine__cards">
+    <view class="mine__card">
+      <asset-card theme="coin" icon="bubble" label="泡泡余额" value="{{coins}}" sub="解锁付费剧集" action-text="充值" bind:press="onRecharge" bind:action="onRecharge" />
+    </view>
+    <view class="mine__card">
+      <asset-card
+        theme="vip"
+        icon="vip"
+        label="追剧会员"
+        value="{{vipActive ? '至 ' + vipExpire : '全场剧免费看'}}"
+        sub="{{vipActive ? '续费自动顺延' : '一次开通随心看'}}"
+        badge="{{vipActive ? '生效中' : ''}}"
+        action-text="{{vipActive ? '续费' : '去开通'}}"
+        bind:press="openMember"
+        bind:action="openMember"
+      />
+    </view>
+  </view>
+
+  <view class="mine__group">
+    <ui-cell icon="history" icon-tone="primary" title="观看记录" bind:press="openHistory" />
+    <ui-cell icon="wallet" icon-tone="coin" title="泡泡明细" bind:press="openTxns" />
+    <ui-cell icon="service" icon-tone="accent" title="客服与帮助" bind:press="openHelp" />
+    <ui-cell icon="setting" icon-tone="neutral" title="设置" bind:press="openSettings" />
+  </view>
+
+  <view class="mine__group">
+    <ui-cell icon="doc" icon-tone="neutral" title="用户协议" data-doc="agreement" bind:press="openDoc" />
+    <ui-cell icon="doc" icon-tone="neutral" title="隐私政策" data-doc="privacy" bind:press="openDoc" />
+    <ui-cell icon="doc" icon-tone="neutral" title="未成年人保护说明" data-doc="minor" bind:press="openDoc" />
+    <ui-cell wx:if="{{isDev}}" icon="theater" icon-tone="accent" title="组件演示（仅开发版）" bind:press="openDemo" />
+  </view>
+</view>

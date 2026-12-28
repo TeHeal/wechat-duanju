@@ -1,0 +1,17 @@
+@import './icons.gen.scss';
+
+// 颜色跟随文字颜色：在外层设置 color 即可改变图标颜色
+.ui-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.ui-icon.is-gradient {
+  background: var(--gradient-brand);
+}

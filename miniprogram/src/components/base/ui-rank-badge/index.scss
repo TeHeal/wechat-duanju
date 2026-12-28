@@ -1,0 +1,30 @@
+@import '../../../styles/mixins.scss';
+
+.ui-rank-badge {
+  @include tabular;
+  min-width: 44rpx;
+  font-style: italic;
+  font-weight: var(--weight-bold);
+  text-align: center;
+  color: var(--color-rank-other);
+}
+
+.ui-rank-badge--m {
+  font-size: var(--font-headline);
+}
+
+.ui-rank-badge--l {
+  font-size: var(--font-display);
+}
+
+.ui-rank-badge.is-top-1 {
+  @include gradient-text(linear-gradient(160deg, var(--color-rank-1), var(--color-accent)));
+}
+
+.ui-rank-badge.is-top-2 {
+  @include gradient-text(linear-gradient(160deg, var(--color-rank-2), var(--color-rank-1)));
+}
+
+.ui-rank-badge.is-top-3 {
+  @include gradient-text(linear-gradient(160deg, var(--color-rank-3), var(--color-rank-2)));
+}

@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "drama-card": "/components/biz/drama-card/index",
+    "drama-row": "/components/biz/drama-row/index"
+  }
+}

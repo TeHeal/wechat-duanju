@@ -1,0 +1,18 @@
+<view class="ui-search-bar {{readonly ? 'is-readonly' : ''}}" hover-class="{{readonly ? 'is-pressed' : 'none'}}" bindtap="onTap" aria-role="{{readonly ? 'button' : 'search'}}">
+  <ui-icon name="search" size="36rpx" />
+  <view wx:if="{{readonly}}" class="ui-search-bar__placeholder">{{placeholder}}</view>
+  <input
+    wx:else
+    class="ui-search-bar__input"
+    value="{{value}}"
+    placeholder="{{placeholder}}"
+    placeholder-class="ui-search-bar__ph"
+    confirm-type="search"
+    focus="{{focus}}"
+    bindinput="onInput"
+    bindconfirm="onConfirm"
+  />
+  <view wx:if="{{!readonly && value}}" class="ui-search-bar__clear" catchtap="onClear" aria-role="button" aria-label="清空">
+    <ui-icon name="close" size="28rpx" />
+  </view>
+</view>

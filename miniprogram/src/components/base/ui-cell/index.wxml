@@ -1,0 +1,9 @@
+<view class="ui-cell" hover-class="{{clickable ? 'is-pressed' : 'none'}}" hover-stay-time="80" bindtap="onTap">
+  <view wx:if="{{icon}}" class="ui-cell__icon {{iconTone ? 'has-tone ui-cell__icon--' + iconTone : ''}}"><ui-icon name="{{icon}}" size="{{iconTone ? '36rpx' : '40rpx'}}" /></view>
+  <view class="ui-cell__main">
+    <view class="ui-cell__title">{{title}}</view>
+    <view wx:if="{{desc}}" class="ui-cell__desc">{{desc}}</view>
+  </view>
+  <view class="ui-cell__value">{{value}}<slot /></view>
+  <view wx:if="{{arrow}}" class="ui-cell__arrow"><ui-icon name="chevron-right" size="32rpx" /></view>
+</view>

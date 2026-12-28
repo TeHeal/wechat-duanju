@@ -1,0 +1,24 @@
+<view class="txns">
+  <ui-nav-bar title="泡泡明细" />
+  <ui-state
+    status="{{txns.status}}"
+    error="{{txns.error}}"
+    skeleton="rows"
+    empty-icon="wallet"
+    empty-title="还没有泡泡记录"
+    empty-hint="充值或解锁剧集后会显示在这里"
+    bind:retry="onRetry"
+  >
+    <view class="list">
+      <view wx:for="{{txns.items}}" wx:key="id" class="row">
+        <view class="row__icon {{item.income ? 'is-income' : ''}}"><ui-icon name="{{item.icon}}" size="36rpx" /></view>
+        <view class="row__main">
+          <view class="row__title">{{item.title}}</view>
+          <view class="row__time">{{item.time}}</view>
+        </view>
+        <view class="row__delta {{item.income ? 'is-income' : ''}}">{{item.delta}}</view>
+      </view>
+    </view>
+    <ui-list-footer state="{{txns.footer}}" bind:retry="onRetry" />
+  </ui-state>
+</view>

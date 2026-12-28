@@ -1,0 +1,25 @@
+name: 功能建议
+description: 提出新功能想法、体验改进或架构建议
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决什么问题或场景？
+      description: 描述背景和目标用户价值。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望方案
+      description: 如果有具体设计或接口思路，欢迎写在这里。
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: 贡献意愿
+      options:
+        - label: 我愿意提交 PR 一起实现这个功能

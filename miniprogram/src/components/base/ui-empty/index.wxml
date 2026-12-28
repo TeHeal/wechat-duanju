@@ -1,0 +1,8 @@
+<view class="ui-empty {{compact ? 'is-compact' : ''}} {{immersive ? 'is-immersive' : ''}}">
+  <view class="ui-empty__icon"><ui-icon name="{{icon}}" size="{{compact ? '56rpx' : '72rpx'}}" gradient /></view>
+  <view class="ui-empty__title">{{title}}</view>
+  <view wx:if="{{hint}}" class="ui-empty__hint">{{hint}}</view>
+  <view wx:if="{{actionText}}" class="ui-empty__action">
+    <ui-button type="{{actionType}}" size="{{compact ? 's' : 'm'}}" bind:press="onAction">{{actionText}}</ui-button>
+  </view>
+</view>

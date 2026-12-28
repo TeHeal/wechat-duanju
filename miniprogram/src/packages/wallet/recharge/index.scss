@@ -1,0 +1,19 @@
+// 页面底色和顶部光晕来自 app.scss 的 page，这里不再铺背景
+
+.recharge__hero {
+  margin: var(--space-2) var(--page-gutter) 0;
+}
+
+.recharge__section {
+  margin: var(--space-6) var(--page-gutter) 0;
+}
+
+.packs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3) var(--space-2);
+}
+
+.recharge__notes {
+  margin-top: var(--space-6);
+}

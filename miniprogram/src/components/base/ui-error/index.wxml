@@ -1,0 +1,11 @@
+<ui-empty
+  wx:if="{{error && error.text}}"
+  icon="{{error.kind === 'network' ? 'network' : 'alert'}}"
+  title="{{error.kind === 'network' ? '网络连接不上' : '加载没有成功'}}"
+  hint="{{error.text}}"
+  action-text="{{error.retryable ? '重试' : ''}}"
+  action-type="{{immersive ? 'primary' : 'secondary'}}"
+  compact="{{compact}}"
+  immersive="{{immersive}}"
+  bind:action="onRetry"
+/>

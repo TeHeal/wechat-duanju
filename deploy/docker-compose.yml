@@ -1,0 +1,38 @@
+# 本地开发：只起 Dgraph 和 Redis，后端在宿主机上 go run（见 README 快速开始）。
+# 用法：docker compose -f deploy/docker-compose.yml up -d
+# 端口只绑定 127.0.0.1；数据在 deploy/data/（不提交）。开发环境允许清库，所以不设 disallow-drop。
+name: duanju-dev
+
+services:
+  zero:
+    image: dgraph/dgraph:v25.5.1
+    restart: unless-stopped
+    command: dgraph zero --my=zero:5080
+    volumes:
+      - ./data/dev/zero:/dgraph
+
+  alpha:
+    # 缓存设 512MB：官方默认 4GB，本地开发用不着
+    image: dgraph/dgraph:v25.5.1
+    restart: unless-stopped
+    command: >
+      dgraph alpha
+      --my=alpha:7080
+      --zero=zero:5080
+      --security whitelist=0.0.0.0/0
+      --cache "size-mb=512"
+    ports:
+      - "127.0.0.1:8080:8080" # HTTP / DQL（调试用）
+      - "127.0.0.1:9080:9080" # gRPC，后端连这个
+    volumes:
+      - ./data/dev/alpha:/dgraph
+    depends_on:
+      - zero
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - ./data/dev/redis:/data

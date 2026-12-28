@@ -1,0 +1,66 @@
+@import '../../../styles/mixins.scss';
+
+.detail {
+  min-height: 100vh;
+}
+
+// 加载中/出错时沉浸导航栏不占位，内容往下让出状态栏 + 导航栏
+.detail__pending {
+  padding-top: 200rpx;
+}
+
+// 内容卡片从头图底部向上叠一点，形成层次
+.body {
+  position: relative;
+  margin-top: calc(var(--space-8) * -1);
+  padding: 0 var(--page-gutter) var(--space-4);
+}
+
+.card {
+  @include card(var(--radius-xl));
+  padding: var(--space-4);
+}
+
+.card + .card {
+  margin-top: var(--space-3);
+}
+
+.desc {
+  font-size: var(--font-body);
+  line-height: 1.75;
+  color: var(--color-text-2);
+  @include clamp(3);
+}
+
+.desc.is-expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+
+.desc__toggle {
+  margin-top: var(--space-1);
+  font-size: var(--font-caption);
+  font-weight: var(--weight-medium);
+  color: var(--color-primary);
+}
+
+// 底部操作栏：分享样式与 follow-button 一致
+.share {
+  @include reset-button(88rpx);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  font-size: var(--font-tag);
+  color: var(--color-text-2);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.share.is-pressed {
+  transform: scale(0.9);
+}
+
+.play {
+  flex: 1;
+  min-width: 0;
+}

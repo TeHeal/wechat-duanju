@@ -1,0 +1,45 @@
+# 配置模板：复制为 server/config.yaml 后填写（config.yaml 已被 .gitignore 忽略，不会提交）。
+# 每一项都可以用环境变量覆盖：APP_ + 大写路径，点号换成下划线，例如 APP_REDIS_DB=3。
+# 这里只放占位值，不要写入任何真实密钥或内网地址。
+
+app:
+  mode: debug          # debug 或 release；release 会拒绝默认密钥
+  addr: ":8088"
+  store: dgraph        # dgraph；没有数据库时本地调试可用 memory（数据存在内存，重启丢失，只允许 debug）
+  public_url: http://127.0.0.1:8088   # 对外访问地址，用于生成头像等文件的完整地址
+  seed_file: seed/dramas.json         # 示例剧目：内存模式自动导入，Dgraph 模式用 go run ./cmd/seed
+  trusted_proxies: []                 # 反向代理网段，如 ["172.30.0.0/16"]；只有来自这里的 X-Forwarded-For 才被采用
+
+log:
+  level: info          # debug / info / warn / error
+
+jwt:
+  secret: change-me-in-production   # release 模式至少 32 位随机字符串
+  ttl_hours: 72
+
+wechat:
+  app_id: ""           # 小程序 AppID
+  app_secret: ""       # 小程序 AppSecret，只放本地或环境变量；debug 模式留空时用登录桩（所有人登录成同一个开发用户）
+  lock_key: string     # 播放器解锁数据密钥取法：string 或 decoded；真机报 21003（解密失败）时切换
+  media_sync_minutes: 30         # 从媒资管理同步剧目的间隔（分钟），0 关闭；未配置 app_secret 时不同步
+  media_default_category: urban  # 媒资新剧的默认分类
+
+dgraph:
+  addr: 127.0.0.1:9080 # gRPC 地址
+  namespace: 0         # 与他人共用 Dgraph 时填本项目专用的 namespace 编号
+  user: ""             # 本项目专用账号，不要用 groot
+  password: ""
+
+redis:
+  addr: 127.0.0.1:6379
+  password: ""
+  db: 0                # 与他人共用 Redis 时填本项目专用的 DB 编号
+
+storage:
+  dir: ./data/files    # 头像等上传文件的保存目录（已被 .gitignore 忽略）
+
+pay:                   # 微信虚拟支付（公众平台 → 虚拟支付 → 基础配置）
+  offer_id: ""         # offerId
+  app_key: ""          # 与 env 对应的 AppKey（沙箱或现网），只放本地或环境变量 APP_PAY_APP_KEY；debug 留空时泡泡用开发桩（充值直接到账）
+  env: 1               # 0 现网，1 沙箱；发布模式必须是 0
+  coin_ratio: 100      # 1 元 = 多少泡泡，必须与公众平台「代币配置」的兑换比例一致（发布后不能改）

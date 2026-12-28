@@ -1,0 +1,39 @@
+<view class="charge">
+  <view class="charge__head">
+    <view class="charge__title">解锁第 {{serialNo}} 集</view>
+    <view class="charge__close" hover-class="is-pressed" bindtap="onClose" aria-role="button" aria-label="关闭"><ui-icon name="close" size="32rpx" /></view>
+  </view>
+  <view class="charge__price">
+    <text class="charge__num">{{price}}</text>
+    <text class="charge__unit">泡泡 / 集</text>
+  </view>
+  <view class="charge__hint">解锁后可反复观看，不限次数</view>
+
+  <view class="charge__wallet">
+    <view class="charge__coin"><ui-icon name="bubble" size="36rpx" /></view>
+    <view class="charge__wallet-main">
+      <view class="charge__wallet-label">我的余额</view>
+      <view class="charge__wallet-value">{{loaded ? balanceText : '—'}} <text class="charge__wallet-unit">泡泡</text></view>
+    </view>
+    <ui-tag wx:if="{{loaded && !enough}}" tone="primary" size="m">还差 {{lack}} 泡泡</ui-tag>
+  </view>
+
+  <view class="charge__primary">
+    <ui-button type="primary" size="l" block loading="{{busy}}" bind:press="onUnlock">
+      <text wx:if="{{enough}}">解锁本集 · {{price}} 泡泡</text>
+      <text wx:else>余额不足，去充值</text>
+    </ui-button>
+  </view>
+
+  <view class="charge__vip" hover-class="is-pressed" bindtap="onMember" aria-role="button">
+    <view class="charge__vip-icon"><ui-icon name="vip" size="40rpx" /></view>
+    <view class="charge__vip-main">
+      <view class="charge__vip-title">开通会员</view>
+      <view class="charge__vip-desc">全场剧免费看，不用一集集解锁</view>
+    </view>
+    <!-- 点击冒泡到整张卡片的 onMember，这里不再单独绑定，避免触发两次 -->
+    <view class="charge__vip-btn"><ui-button type="vip" size="s">去开通</ui-button></view>
+  </view>
+
+  <view class="charge__secondary" hover-class="is-pressed" bindtap="onClose" aria-role="button">先看免费集</view>
+</view>

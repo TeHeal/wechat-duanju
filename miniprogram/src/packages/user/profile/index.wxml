@@ -1,0 +1,29 @@
+<view class="profile">
+  <ui-nav-bar title="编辑资料" />
+
+  <view class="profile__head">
+    <button class="profile__avatar" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar" hover-class="is-pressed" aria-label="更换头像">
+      <ui-avatar src="{{avatar}}" size="184rpx" ring editable />
+    </button>
+    <view class="profile__tip">点头像，用微信头像或从相册选</view>
+  </view>
+
+  <view class="profile__field">
+    <view class="profile__label">昵称</view>
+    <input
+      class="profile__input"
+      type="nickname"
+      value="{{nickname}}"
+      placeholder="给自己起个追剧昵称"
+      placeholder-class="profile__placeholder"
+      maxlength="20"
+      bindinput="onNicknameInput"
+      bindblur="onNicknameInput"
+    />
+  </view>
+  <view class="profile__hint">昵称最多 20 个字，会显示在「我的」页</view>
+
+  <view class="profile__actions">
+    <ui-button block size="l" loading="{{saving}}" disabled="{{!dirty}}" disabled-reason="还没有修改哦" bind:press="onSave">保存</ui-button>
+  </view>
+</view>

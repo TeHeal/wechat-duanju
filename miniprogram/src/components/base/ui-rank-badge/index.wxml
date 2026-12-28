@@ -1,0 +1,1 @@
+<view class="ui-rank-badge ui-rank-badge--{{size}} {{rank <= 3 ? 'is-top is-top-' + rank : ''}}">{{rank}}</view>

@@ -1,0 +1,78 @@
+@import '../../../styles/mixins.scss';
+
+// 白色圆角卡片，列表里上下留出间距
+.drama-row {
+  display: flex;
+  align-items: center;
+  margin: 0 var(--page-gutter) var(--space-3);
+  padding: var(--space-2);
+  @include card;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.drama-row.is-pressed {
+  transform: scale(var(--scale-pressed));
+}
+
+.drama-row__rank {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  width: 56rpx;
+  margin-right: var(--space-1);
+}
+
+.drama-row__cover {
+  flex-shrink: 0;
+  width: 150rpx;
+}
+
+.drama-row__body {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--space-3);
+}
+
+.drama-row__title {
+  font-size: var(--font-headline);
+  font-weight: var(--weight-bold);
+  line-height: 1.35;
+  color: var(--color-text-1);
+  @include clamp(2);
+}
+
+.drama-row__title .is-hit {
+  color: var(--color-primary);
+}
+
+.drama-row__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  height: 36rpx;
+  margin-top: var(--space-2);
+  overflow: hidden;
+}
+
+.drama-row__meta {
+  display: flex;
+  align-items: center;
+  margin-top: var(--space-2);
+  font-size: var(--font-caption);
+  color: var(--color-text-3);
+}
+
+.drama-row__dot {
+  margin: 0 var(--space-1);
+}
+
+.drama-row__heat {
+  margin-left: 4rpx;
+  color: var(--color-tag-hot);
+  @include tabular;
+}
+
+.drama-row__play {
+  flex-shrink: 0;
+  margin: 0 var(--space-1) 0 var(--space-2);
+}

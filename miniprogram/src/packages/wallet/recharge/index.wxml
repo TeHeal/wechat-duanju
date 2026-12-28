@@ -1,0 +1,43 @@
+<view class="recharge">
+  <ui-nav-bar title="泡泡充值" />
+
+  <view class="recharge__hero">
+    <asset-card
+      theme="coin"
+      size="l"
+      icon="bubble"
+      label="我的泡泡"
+      value="{{loaded ? balance : '—'}}"
+      sub="{{present > 0 ? '含赠送 ' + present : ''}}"
+      action-text="泡泡明细"
+      bind:press="openTxns"
+      bind:action="openTxns"
+    />
+  </view>
+
+  <ui-state status="{{status}}" error="{{error}}" compact bind:retry="onRetry">
+    <view class="recharge__section">
+      <ui-section-header title="选择充值金额" />
+      <view class="packs">
+        <price-option
+          wx:for="{{packs}}"
+          wx:key="id"
+          value="{{item.coins}}"
+          unit="泡泡"
+          sub="¥{{item.price}}"
+          tag="{{item.tag}}"
+          selected="{{item.id === selected}}"
+          data-id="{{item.id}}"
+          bind:press="onPick"
+        />
+      </view>
+      <view class="recharge__notes"><ui-notes title="充值说明" items="{{notes}}" /></view>
+    </view>
+  </ui-state>
+
+  <ui-action-bar>
+    <ui-button type="primary" size="l" block loading="{{paying}}" disabled="{{!selected}}" bind:press="onPay">
+      立即充值 ¥{{selectedPrice || '0'}}
+    </ui-button>
+  </ui-action-bar>
+</view>

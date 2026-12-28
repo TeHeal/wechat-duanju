@@ -1,0 +1,29 @@
+<view class="episode-grid">
+  <scroll-view wx:if="{{ranges.length > 1}}" class="episode-grid__ranges" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view
+      wx:for="{{ranges}}"
+      wx:key="label"
+      class="episode-grid__range {{index === active ? 'is-active' : ''}}"
+      data-index="{{index}}"
+      bindtap="onRange"
+      aria-role="tab"
+      aria-selected="{{index === active}}"
+    >{{item.label}}</view>
+  </scroll-view>
+  <view class="episode-grid__cells">
+    <view
+      wx:for="{{shown}}"
+      wx:key="no"
+      class="episode-grid__cell {{item.no === current ? 'is-current' : ''}} {{item.free ? '' : 'is-locked'}}"
+      hover-class="is-pressed"
+      data-no="{{item.no}}"
+      bindtap="onSelect"
+      aria-role="button"
+      aria-label="第{{item.no}}集{{item.free ? '，免费' : ''}}{{item.no === current ? '，正在看' : ''}}"
+    >
+      <text class="episode-grid__no">{{item.no}}</text>
+      <view wx:if="{{item.free}}" class="episode-grid__free"><ui-tag tone="free" variant="solid">免费</ui-tag></view>
+      <view wx:else class="episode-grid__lock"><ui-icon name="lock" size="22rpx" /></view>
+    </view>
+  </view>
+</view>

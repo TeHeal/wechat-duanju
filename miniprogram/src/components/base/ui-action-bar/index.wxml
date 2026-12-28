@@ -1,0 +1,2 @@
+<view wx:if="{{placeholder}}" class="ui-action-bar__placeholder"></view>
+<view class="ui-action-bar"><slot /></view>

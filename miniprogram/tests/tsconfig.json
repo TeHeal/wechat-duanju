@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "miniprogram-api-typings",
+      "node"
+    ]
+  },
+  "include": [
+    "./**/*.ts",
+    "../src/**/*.ts",
+    "../typings/**/*.d.ts",
+    "../vitest.config.ts"
+  ]
+}

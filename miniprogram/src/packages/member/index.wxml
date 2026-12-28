@@ -1,0 +1,53 @@
+<view class="member">
+  <ui-nav-bar title="会员中心" />
+
+  <view class="member__hero">
+    <asset-card
+      theme="vip"
+      size="l"
+      icon="vip"
+      label="追剧会员"
+      value="{{active ? '会员有效期至 ' + expireText : (expireText ? '会员已于 ' + expireText + ' 到期' : '开通会员，全场剧免费看')}}"
+      sub="{{active ? '续费会从到期日往后顺延' : '一次开通，有效期内所有剧集直接播放'}}"
+      badge="{{active ? '生效中' : ''}}"
+      clickable="{{false}}"
+    />
+  </view>
+
+  <!-- 会员权益：三格柔和浅底图标 -->
+  <view class="benefits">
+    <view wx:for="{{benefits}}" wx:key="title" class="benefit">
+      <view class="benefit__icon"><ui-icon name="{{item.icon}}" size="40rpx" /></view>
+      <view class="benefit__title">{{item.title}}</view>
+      <view class="benefit__desc">{{item.desc}}</view>
+    </view>
+  </view>
+
+  <ui-state status="{{status}}" error="{{error}}" compact bind:retry="onRetry">
+    <view class="member__section">
+      <ui-section-header title="{{active ? '续费会员' : '选择套餐'}}" hint="单次购买，不自动续费" />
+      <view class="plans">
+        <price-option
+          wx:for="{{plans}}"
+          wx:key="id"
+          tone="vip"
+          label="{{item.name}}"
+          prefix="¥"
+          value="{{item.price}}"
+          sub="每天 ¥{{item.perDay}}"
+          tag="{{item.tag}}"
+          selected="{{item.id === selected}}"
+          data-id="{{item.id}}"
+          bind:press="onPick"
+        />
+      </view>
+      <view class="member__notes"><ui-notes items="{{notes}}" /></view>
+    </view>
+  </ui-state>
+
+  <ui-action-bar>
+    <ui-button type="vip" size="l" block loading="{{paying}}" disabled="{{!selected}}" bind:press="onBuy">
+      {{active ? '立即续费' : '立即开通'}} ¥{{selectedPrice || '0'}}
+    </ui-button>
+  </ui-action-bar>
+</view>

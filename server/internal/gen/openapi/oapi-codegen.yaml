@@ -1,0 +1,9 @@
+# oapi-codegen 配置：由 api/openapi.yaml 生成 Gin 接口和数据结构。
+# 生成结果 openapi.gen.go 不要手改，改契约后运行 scripts/gen-api.sh。
+package: openapi
+output: openapi.gen.go
+generate:
+  gin-server: true
+  models: true
+  # 内嵌契约：服务启动时据此判断哪些接口不需要登录（security: []）
+  embedded-spec: true

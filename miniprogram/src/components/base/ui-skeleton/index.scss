@@ -1,0 +1,84 @@
+.ui-skeleton {
+  padding: var(--space-3) var(--page-gutter);
+  --sk-base: var(--color-surface-muted);
+  --sk-shine: var(--color-surface);
+}
+
+.ui-skeleton.is-immersive {
+  --sk-base: var(--immersive-surface);
+  --sk-shine: var(--color-glass);
+}
+
+// 柔光从左向右扫过
+.sk {
+  border-radius: var(--radius-m);
+  background: linear-gradient(100deg, var(--sk-base) 30%, var(--sk-shine) 50%, var(--sk-base) 70%);
+  background-size: 300% 100%;
+  animation: sk-shine 1.4s var(--ease-out) infinite;
+}
+
+@keyframes sk-shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+.sk-line {
+  height: 28rpx;
+  margin-top: var(--space-2);
+  border-radius: var(--radius-pill);
+}
+
+.sk-line--s { width: 40%; }
+.sk-line--m { width: 64%; }
+.sk-line--l { width: 86%; }
+.sk-line--full { width: 100%; margin-top: var(--space-3); }
+
+.ui-skeleton--cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4) var(--space-3);
+}
+
+.sk-card__cover {
+  padding-top: 133%;
+  border-radius: var(--radius-l);
+}
+
+.sk-row {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.sk-row__thumb {
+  width: 144rpx;
+  height: 192rpx;
+  flex-shrink: 0;
+  border-radius: var(--radius-m);
+}
+
+.sk-row__body {
+  flex: 1;
+}
+
+.sk-detail {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.sk-detail__cover {
+  width: 220rpx;
+  height: 293rpx;
+  flex-shrink: 0;
+  border-radius: var(--radius-l);
+}
+
+.sk-detail__info {
+  flex: 1;
+  padding-top: var(--space-3);
+}

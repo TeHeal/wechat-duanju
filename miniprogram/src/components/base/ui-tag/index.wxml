@@ -1,0 +1,4 @@
+<view class="ui-tag ui-tag--{{tone}} ui-tag--{{variant}} ui-tag--{{size}}">
+  <ui-icon wx:if="{{icon}}" name="{{icon}}" size="{{size === 'm' ? '26rpx' : '22rpx'}}" />
+  <slot />
+</view>

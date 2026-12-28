@@ -1,0 +1,36 @@
+.ui-spinner {
+  display: inline-block;
+  color: var(--color-primary);
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 4rpx solid currentColor;
+  border-right-color: transparent;
+  animation: ui-spin 800ms linear infinite;
+}
+
+.ui-spinner--inherit {
+  color: inherit;
+}
+
+.ui-spinner--s {
+  width: 28rpx;
+  height: 28rpx;
+  border-width: 3rpx;
+}
+
+.ui-spinner--m {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.ui-spinner--l {
+  width: 64rpx;
+  height: 64rpx;
+  border-width: 5rpx;
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

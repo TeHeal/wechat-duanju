@@ -1,0 +1,19 @@
+# 已有宝塔面板 / 1Panel / Nginx 占用 80/443 端口时的覆盖编排文件：
+# - 禁用内置 Caddy（避免端口冲突）
+# - 仅将 Go 后端映射到宿主机 127.0.0.1:8088（可通过 .env 的 SERVER_PORT 调整）
+# - 放行宿主机反代发来的 X-Forwarded-For，确保微信支付拿到用户真实 IP
+#
+# 用法（在 deploy/ 目录下）：
+#   docker compose -f docker-compose.prod.yml -f docker-compose.no-caddy.yml --env-file .env up -d
+# 反向代理模板见 deploy/nginx-proxy.example.conf。
+
+services:
+  server:
+    ports:
+      - "127.0.0.1:${SERVER_PORT:-8088}:8088"
+    environment:
+      APP_APP_TRUSTED_PROXIES: 127.0.0.1/32,172.30.0.0/16
+
+  caddy:
+    profiles:
+      - with-caddy

@@ -1,0 +1,91 @@
+@import '../../../styles/mixins.scss';
+
+// 白色圆角卡片，列表里上下留出间距
+.watch-row {
+  display: flex;
+  align-items: center;
+  margin: 0 var(--page-gutter) var(--space-3);
+  padding: var(--space-2);
+  @include card;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.watch-row.is-pressed {
+  transform: scale(var(--scale-pressed));
+}
+
+.watch-row__cover {
+  flex-shrink: 0;
+  width: 136rpx;
+}
+
+.watch-row__body {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--space-3);
+}
+
+.watch-row__title {
+  font-size: var(--font-headline);
+  font-weight: var(--weight-bold);
+  line-height: 1.35;
+  color: var(--color-text-1);
+  @include clamp(2);
+}
+
+.watch-row__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+  font-size: var(--font-caption);
+  color: var(--color-text-3);
+}
+
+.watch-row__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.watch-row__bar {
+  flex: 1;
+  max-width: 200rpx;
+  height: 8rpx;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  overflow: hidden;
+}
+
+.watch-row__fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-brand);
+}
+
+.watch-row__text {
+  font-size: var(--font-caption);
+  color: var(--color-text-2);
+  @include tabular;
+}
+
+.watch-row__play {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  margin-left: var(--space-2);
+  padding: 0 var(--space-3);
+  height: var(--control-s);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-caption);
+  font-weight: var(--weight-bold);
+  color: var(--color-primary);
+  background: var(--gradient-brand-wash);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.watch-row__play.is-pressed {
+  transform: scale(0.94);
+}

@@ -1,0 +1,13 @@
+<view class="drama-card" hover-class="is-pressed" hover-stay-time="80" bindtap="onTap" aria-role="link" aria-label="{{drama.title}}">
+  <view class="drama-card__cover">
+    <ui-image src="{{drama.coverUrl}}" ratio="3:4" radius="l">
+      <view wx:if="{{drama.badgeText}}" class="drama-card__badge"><ui-tag tone="{{drama.badge}}" variant="solid">{{drama.badgeText}}</ui-tag></view>
+      <view class="drama-card__scrim">
+        <ui-icon name="fire" size="22rpx" />
+        <text class="drama-card__heat">{{drama.heatText}}</text>
+      </view>
+    </ui-image>
+  </view>
+  <view class="drama-card__title">{{drama.title}}</view>
+  <view class="drama-card__meta">{{drama.episodesText}}</view>
+</view>

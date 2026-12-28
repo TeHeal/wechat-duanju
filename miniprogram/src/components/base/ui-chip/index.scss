@@ -1,0 +1,25 @@
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: var(--control-s);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 2rpx var(--color-line);
+  font-size: var(--font-caption);
+  color: var(--color-text-2);
+  white-space: nowrap;
+  transition: transform var(--duration-fast) var(--ease-out), background var(--duration-fast);
+}
+
+.ui-chip.is-pressed {
+  transform: scale(var(--scale-pressed));
+}
+
+.ui-chip.is-active {
+  background: var(--gradient-brand-wash);
+  box-shadow: inset 0 0 0 2rpx var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: var(--weight-medium);
+}

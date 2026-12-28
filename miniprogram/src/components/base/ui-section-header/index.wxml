@@ -1,0 +1,11 @@
+<view class="ui-section-header">
+  <view class="ui-section-header__main">
+    <view class="ui-section-header__title">{{title}}</view>
+    <view wx:if="{{hint}}" class="ui-section-header__hint">{{hint}}</view>
+  </view>
+  <view wx:if="{{actionText}}" class="ui-section-header__action" hover-class="is-pressed" bindtap="onAction" aria-role="button">
+    <text>{{actionText}}</text>
+    <ui-icon wx:if="{{actionIcon}}" name="{{actionIcon}}" size="28rpx" />
+  </view>
+  <slot name="action" />
+</view>

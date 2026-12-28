@@ -1,0 +1,44 @@
+<view class="detail">
+  <ui-nav-bar
+    title="{{solidNav && drama ? drama.title : ''}}"
+    immersive="{{!solidNav}}"
+    transparent="{{!solidNav}}"
+    placeholder="{{false}}"
+  />
+
+  <!-- 没有数据时（加载中/出错）给沉浸导航栏让出位置 -->
+  <view class="{{drama ? '' : 'detail__pending'}}">
+    <ui-state status="{{loading ? 'loading' : error ? 'error' : 'ready'}}" error="{{error}}" skeleton="detail" bind:retry="load">
+      <block wx:if="{{drama}}">
+        <drama-hero cover="{{drama.coverUrl}}" title="{{drama.title}}" meta="{{drama.metaText}}" heat="{{drama.heatLabel}}" tags="{{drama.tags}}" />
+
+        <view class="body">
+          <view class="card">
+            <ui-section-header title="简介" />
+            <view class="desc {{expanded ? 'is-expanded' : ''}}" bindtap="toggleDesc">{{drama.description}}</view>
+            <view wx:if="{{drama.description.length > 60}}" class="desc__toggle" bindtap="toggleDesc">{{expanded ? '收起' : '展开'}}</view>
+          </view>
+          <view class="card">
+            <ui-section-header title="选集" hint="{{drama.episodesText}} · 前{{drama.freeEpisodes}}集免费" />
+            <episode-grid episodes="{{drama.episodes}}" current="{{lastSerialNo}}" bind:select="onEpisode" />
+          </view>
+        </view>
+
+        <ui-action-bar>
+          <follow-button following="{{following}}" bind:toggle="onFollow" />
+          <button class="share" open-type="share" hover-class="is-pressed" aria-label="分享">
+            <ui-icon name="share" size="48rpx" />
+            <text>分享</text>
+          </button>
+          <view class="play">
+            <ui-button type="primary" size="l" block bind:press="onPlay">
+              <ui-icon name="play-fill" size="36rpx" />
+              <text wx:if="{{lastSerialNo > 1}}">继续看第{{lastSerialNo}}集</text>
+              <text wx:else>免费看第1集</text>
+            </ui-button>
+          </view>
+        </ui-action-bar>
+      </block>
+    </ui-state>
+  </view>
+</view>

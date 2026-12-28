@@ -1,0 +1,16 @@
+wechat-duanju（微信短剧小程序）
+Copyright 2026 马一恺 (MaYiKai / @TeHeal) <yikai@oheal.net>
+
+本项目以 Apache License 2.0 发布，见 LICENSE。
+
+支持方（Supported by）：
+- 三时七渡（杭州）健康科技有限公司
+- 山东新视觉数码科技有限公司
+- 数视云创（北京）科技发展有限公司
+
+本项目包含以下第三方作品：
+
+Solar Icon Set
+  作者：480 Design（https://www.figma.com/community/file/1166831539721848736）
+  许可：Creative Commons Attribution 4.0 International（CC BY 4.0），https://creativecommons.org/licenses/by/4.0/
+  位置：miniprogram/icons/*.svg（取自 Iconify 的 solar 图标集，只把颜色统一改成黑色，供遮罩着色）

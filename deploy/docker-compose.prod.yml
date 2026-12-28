@@ -1,0 +1,116 @@
+# 线上：Dgraph + Redis + 后端 + Caddy（自动申请 HTTPS 证书）。
+# 用法（在 deploy/ 下）：
+#   cp .env.example .env    # 填域名、密钥等
+#   docker compose -f docker-compose.prod.yml --env-file .env up -d --build
+# 只有 Caddy 对外开放 80/443；Dgraph、Redis、后端都只在内部网络里。
+# 虚拟支付密钥到位前可以用测试模式（.env 里 APP_MODE=debug，支付走开发桩、直接到账），只给体验版用；正式上线必须 release。
+# Dgraph 参数说明见 deploy/README.md（内存上限、GOMEMLIMIT、禁止清库）。
+name: duanju
+
+# 日志轮转：默认的 json-file 不限大小，会把磁盘慢慢写满
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+
+services:
+  zero:
+    image: dgraph/dgraph:v25.5.1
+    restart: unless-stopped
+    logging: *logging
+    command: dgraph zero --my=zero:5080
+    volumes:
+      - ./data/prod/zero:/dgraph
+    networks: [backend]
+    deploy:
+      resources:
+        limits:
+          memory: ${ZERO_MEMORY:-1G}
+
+  alpha:
+    image: dgraph/dgraph:v25.5.1
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      # 必须和下面的内存上限一起设，否则 Go 运行时不知道上限，会被内核 OOM 杀掉；给非堆开销留足余量
+      GOMEMLIMIT: ${DGRAPH_GOMEMLIMIT:-2GiB}
+    command: >
+      dgraph alpha
+      --my=alpha:7080
+      --zero=zero:5080
+      --security whitelist=172.30.0.0/16
+      --limit "disallow-drop=true"
+      --cache "size-mb=${DGRAPH_CACHE_MB:-1024}"
+    volumes:
+      - ./data/prod/alpha:/dgraph
+    depends_on: [zero]
+    networks: [backend]
+    deploy:
+      resources:
+        limits:
+          memory: ${DGRAPH_MEMORY:-4G}
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    logging: *logging
+    command: redis-server --appendonly yes --maxmemory ${REDIS_MAXMEMORY:-256mb} --maxmemory-policy volatile-lru --requirepass ${REDIS_PASSWORD:?请在 .env 里设置 REDIS_PASSWORD}
+    volumes:
+      - ./data/prod/redis:/data
+    networks: [backend]
+
+  server:
+    image: ${SERVER_IMAGE:-duanju-server:local}
+    build:
+      context: ../server
+      dockerfile: Dockerfile
+      args:
+        VERSION: ${VERSION:-dev}
+        GOPROXY: ${GOPROXY:-https://proxy.golang.org,direct}
+        APK_MIRROR: ${APK_MIRROR:-}
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      APP_APP_MODE: ${APP_MODE:-release}
+      APP_APP_STORE: dgraph
+      APP_APP_TRUSTED_PROXIES: 172.30.0.0/16
+      APP_APP_PUBLIC_URL: https://${DOMAIN:?请在 .env 里设置 DOMAIN}
+      APP_JWT_SECRET: ${JWT_SECRET:?请在 .env 里设置 JWT_SECRET}
+      APP_WECHAT_APP_ID: ${WECHAT_APP_ID:?请在 .env 里设置 WECHAT_APP_ID}
+      APP_WECHAT_APP_SECRET: ${WECHAT_APP_SECRET:?请在 .env 里设置 WECHAT_APP_SECRET}
+      APP_WECHAT_LOCK_KEY: ${WECHAT_LOCK_KEY:-string}
+      # 发布模式下后端会检查：offerId、现网 AppKey 缺一不可、且 env 必须为 0，否则拒绝启动
+      APP_PAY_OFFER_ID: ${PAY_OFFER_ID:-}
+      APP_PAY_APP_KEY: ${PAY_APP_KEY:-}
+      APP_PAY_ENV: ${PAY_ENV:-0}
+      APP_PAY_COIN_RATIO: ${PAY_COIN_RATIO:-100}
+      APP_DGRAPH_ADDR: alpha:9080
+      APP_REDIS_ADDR: redis:6379
+      APP_REDIS_PASSWORD: ${REDIS_PASSWORD}
+      APP_REDIS_DB: "1"
+    volumes:
+      - ./data/prod/files:/app/data/files
+    depends_on: [alpha, redis]
+    networks: [backend]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data/prod/caddy:/data
+    depends_on: [server]
+    networks: [backend]
+
+networks:
+  backend:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/16 # 写死网段：Dgraph 白名单依赖它

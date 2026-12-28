@@ -1,0 +1,23 @@
+<view class="drama-row" hover-class="is-pressed" hover-stay-time="80" bindtap="onTap" aria-role="link" aria-label="{{drama.title}}">
+  <view wx:if="{{rank > 0}}" class="drama-row__rank"><ui-rank-badge rank="{{rank}}" /></view>
+  <view class="drama-row__cover">
+    <ui-image src="{{drama.coverUrl}}" ratio="3:4" radius="m" />
+  </view>
+  <view class="drama-row__body">
+    <view class="drama-row__title">
+      <block wx:if="{{parts.length}}"><text wx:for="{{parts}}" wx:key="index" class="{{item.hit ? 'is-hit' : ''}}">{{item.text}}</text></block>
+      <block wx:else>{{drama.title}}</block>
+    </view>
+    <view class="drama-row__tags">
+      <ui-tag wx:if="{{drama.badgeText}}" tone="{{drama.badge}}">{{drama.badgeText}}</ui-tag>
+      <ui-tag wx:for="{{drama.tags}}" wx:key="*this" tone="neutral">{{item}}</ui-tag>
+    </view>
+    <view class="drama-row__meta">
+      <text>{{drama.episodesText}}</text>
+      <text class="drama-row__dot">·</text>
+      <ui-icon name="fire" size="24rpx" />
+      <text class="drama-row__heat">{{drama.heatText}}热度</text>
+    </view>
+  </view>
+  <view class="drama-row__play"><ui-icon name="play-fill" size="56rpx" gradient /></view>
+</view>

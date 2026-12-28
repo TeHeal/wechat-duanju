@@ -1,0 +1,10 @@
+<view class="doc">
+  <ui-nav-bar title="{{doc.title}}" />
+  <view class="doc__body">
+    <view class="doc__intro">{{doc.intro}}</view>
+    <view wx:for="{{doc.sections}}" wx:key="title" class="doc__section">
+      <view class="doc__title">{{item.title}}</view>
+      <view wx:for="{{item.paras}}" wx:for-item="p" wx:key="*this" class="doc__para">{{p}}</view>
+    </view>
+  </view>
+</view>

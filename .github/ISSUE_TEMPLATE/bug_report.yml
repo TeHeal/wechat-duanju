@@ -1,0 +1,35 @@
+name: Bug 反馈
+description: 报告程序错误、异常行为或文档问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 简洁清晰地描述遇到的问题。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 启动方式（内存模式 / Docker Compose）
+        2. 操作步骤...
+        3. 看到的报错或现象...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 运行环境
+      description: Go 版本、Node 版本、微信开发者工具版本、操作系统（请勿粘贴任何密钥）
+      placeholder: "例如：Go 1.27 / Node 22 / Windows 11 / 微信基础库 3.x"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志或截图
+      description: 粘贴日志前请确保已移除 AppSecret、AppKey、JWT 等敏感信息。

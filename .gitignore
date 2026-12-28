@@ -1,0 +1,47 @@
+# ---- 密钥与本地配置（绝不提交）----
+.env
+.env.*
+!.env.example
+config.yaml
+config.*.yaml
+!config.example.yaml
+*.pem
+*.key
+*.p12
+.secrets/
+private.*.key
+
+# ---- Go ----
+/server/bin/
+/server/tmp/
+*.exe
+*.test
+*.out
+coverage.*
+
+# ---- Node / 小程序 ----
+node_modules/
+miniprogram_npm/
+/miniprogram/e2e/screenshots/
+/miniprogram/project.private.config.json
+
+# ---- 运行数据 ----
+logs/
+*.log
+/deploy/data/
+/server/data/
+
+# ---- 编辑器 / 系统 ----
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# ---- AI 工具的本地文件 ----
+.claude/settings.local.json
+.claude/worktrees/
+.mcp.json
+
+# 小程序头像设计稿：含公司商标，不进开源仓库
+docs/design/logo/

@@ -1,0 +1,29 @@
+# 本地免装 Go 体验版：只启动内存模式后端（自带 16 部示例剧含《改命代码》+ 登录/支付开发桩）。
+# 用法（在仓库根目录）：
+#   docker compose -f deploy/docker-compose.demo.yml up -d
+# 若无法直拉 GHCR 镜像，改为本地源码构建：
+#   docker compose -f deploy/docker-compose.demo.yml up -d --build
+# 启动后访问 http://127.0.0.1:8088/api/v1/healthz，再用微信开发者工具导入 miniprogram/ 即可预览。
+name: duanju-demo
+
+services:
+  server:
+    image: ${SERVER_IMAGE:-ghcr.io/teheal/wechat-duanju-server:latest}
+    build:
+      context: ../server
+      dockerfile: Dockerfile
+      args:
+        VERSION: demo
+        GOPROXY: ${GOPROXY:-https://goproxy.cn,direct}
+        APK_MIRROR: ${APK_MIRROR:-mirrors.aliyun.com}
+    restart: unless-stopped
+    environment:
+      APP_APP_MODE: debug
+      APP_APP_STORE: memory
+      APP_APP_PUBLIC_URL: http://127.0.0.1:8088
+    ports:
+      - "127.0.0.1:8088:8088"
+    deploy:
+      resources:
+        limits:
+          memory: 256M

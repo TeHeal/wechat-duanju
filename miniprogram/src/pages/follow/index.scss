@@ -1,0 +1,25 @@
+// 不铺白底，透出页面顶部的光晕；列表行自己是白色圆角卡片
+.follow {
+  min-height: 100vh;
+}
+
+.follow__tabs {
+  position: relative;
+}
+
+.follow__clear {
+  position: absolute;
+  top: 50%;
+  right: var(--page-gutter);
+  transform: translateY(-50%);
+  padding: var(--space-1);
+  color: var(--color-text-3);
+}
+
+.follow__clear.is-pressed {
+  opacity: var(--opacity-pressed);
+}
+
+.follow__list {
+  padding-top: var(--space-2);
+}

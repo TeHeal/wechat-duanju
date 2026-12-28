@@ -1,0 +1,88 @@
+@import '../../../styles/mixins.scss';
+
+// 分组切换：胶囊，选中用品牌浅底
+.episode-grid__ranges {
+  width: 100%;
+  white-space: nowrap;
+  margin-bottom: var(--space-3);
+}
+
+.episode-grid__range {
+  display: inline-block;
+  margin-right: var(--space-2);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-caption);
+  line-height: var(--control-s);
+  color: var(--color-text-3);
+  background: var(--color-surface-muted);
+  transition: color var(--duration-fast) var(--ease-out);
+  @include tabular;
+}
+
+.episode-grid__range.is-active {
+  font-weight: var(--weight-bold);
+  color: var(--color-primary);
+  background: var(--gradient-brand-wash);
+}
+
+.episode-grid__cells {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-2);
+}
+
+.episode-grid__cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100rpx;
+  border-radius: var(--radius-l);
+  color: var(--color-text-1);
+  background: var(--color-surface-muted);
+  transition: transform var(--duration-fast) var(--ease-spring);
+}
+
+.episode-grid__cell.is-pressed {
+  transform: scale(0.94);
+}
+
+// 锁定集：数字弱化
+.episode-grid__cell.is-locked {
+  color: var(--color-text-3);
+}
+
+// 正在看：品牌渐变浅底 + 主色字 + 柔和描边
+.episode-grid__cell.is-current {
+  color: var(--color-primary);
+  background: var(--gradient-brand-wash);
+  box-shadow: inset 0 0 0 2rpx var(--color-primary-soft);
+}
+
+.episode-grid__no {
+  font-size: var(--font-headline);
+  font-weight: var(--weight-medium);
+  @include tabular;
+}
+
+.episode-grid__cell.is-current .episode-grid__no {
+  font-weight: var(--weight-bold);
+}
+
+.episode-grid__free {
+  position: absolute;
+  top: -10rpx;
+  right: -6rpx;
+  display: flex;
+  transform: scale(0.85);
+  transform-origin: top right;
+}
+
+.episode-grid__lock {
+  position: absolute;
+  top: 10rpx;
+  right: 12rpx;
+  display: flex;
+  color: var(--color-text-4);
+}

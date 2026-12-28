@@ -1,0 +1,20 @@
+<view class="watch-row" hover-class="is-pressed" hover-stay-time="80" bindtap="onTap" aria-role="link" aria-label="{{item.title}}">
+  <view class="watch-row__cover">
+    <ui-image src="{{item.coverUrl}}" ratio="3:4" radius="m" />
+  </view>
+  <view class="watch-row__body">
+    <view class="watch-row__title">{{item.title}}</view>
+    <view class="watch-row__meta">
+      <text>{{item.episodesText}}</text>
+      <ui-tag wx:if="{{item.hasUpdate}}" tone="new">有更新</ui-tag>
+    </view>
+    <view class="watch-row__progress">
+      <view class="watch-row__bar"><view class="watch-row__fill" style="width: {{item.percent}}%"></view></view>
+      <text class="watch-row__text">{{item.progressText}}</text>
+    </view>
+  </view>
+  <view class="watch-row__play" hover-class="is-pressed" hover-stop-propagation catchtap="onPlay" aria-role="button" aria-label="继续看">
+    <ui-icon name="play-fill" size="28rpx" />
+    <text>{{item.lastSerialNo > 0 ? '继续看' : '开始看'}}</text>
+  </view>
+</view>

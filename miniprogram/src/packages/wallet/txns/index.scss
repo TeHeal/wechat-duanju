@@ -1,0 +1,64 @@
+@import '../../../styles/mixins.scss';
+
+// 流水行只展示、不可点，所以不用 ui-cell（它自带按下态）。页面底色和光晕来自 app.scss 的 page
+
+.list {
+  margin: var(--space-2) var(--page-gutter);
+  overflow: hidden;
+  @include card;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.row + .row {
+  border-top: 1rpx solid var(--color-line);
+}
+
+// 图标浅底圆角方块，和 ui-cell 的 icon-tone 同一套视觉
+.row__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: var(--radius-m);
+  background: var(--color-surface-muted);
+  color: var(--color-text-3);
+}
+
+.row__icon.is-income {
+  background: var(--color-coin-soft);
+  color: var(--color-coin);
+}
+
+.row__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.row__title {
+  font-size: var(--font-body);
+  @include ellipsis;
+}
+
+.row__time {
+  margin-top: 4rpx;
+  font-size: var(--font-caption);
+  color: var(--color-text-3);
+}
+
+.row__delta {
+  font-size: var(--font-headline);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-2);
+  @include tabular;
+}
+
+.row__delta.is-income {
+  @include gradient-text(var(--gradient-coin));
+}

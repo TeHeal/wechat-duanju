@@ -1,0 +1,51 @@
+<view class="search">
+  <ui-nav-bar title="搜索" />
+  <view class="search__bar">
+    <view class="search__box">
+      <ui-search-bar value="{{keyword}}" placeholder="搜索剧名、题材，如：重生" focus bind:input="onInput" bind:confirm="onConfirm" bind:clear="onClear" />
+    </view>
+    <view class="search__go" hover-class="is-pressed" bindtap="onConfirm" aria-role="button">搜索</view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <ui-state
+    wx:if="{{searched}}"
+    status="{{result.status}}"
+    error="{{result.error}}"
+    skeleton="rows"
+    empty-icon="search"
+    empty-title="没有找到“{{searched}}”"
+    empty-hint="换个关键词试试，比如：甜宠、逆袭、萌宝"
+    bind:retry="onRetry"
+  >
+    <view class="search__result">
+      <drama-row wx:for="{{result.items}}" wx:key="id" drama="{{item}}" parts="{{item.parts}}" />
+    </view>
+    <ui-list-footer state="{{result.footer}}" bind:retry="onRetry" />
+  </ui-state>
+
+  <!-- 历史与热搜 -->
+  <block wx:else>
+    <view wx:if="{{history.length}}" class="block">
+      <ui-section-header title="搜索历史">
+        <view slot="action" class="block__action" hover-class="is-pressed" bindtap="onClearHistory" aria-role="button" aria-label="清空搜索历史"><ui-icon name="trash" size="32rpx" /></view>
+      </ui-section-header>
+      <view class="history">
+        <ui-chip wx:for="{{history}}" wx:key="*this" class="history__item" data-k="{{item}}" bind:press="onHistory"><text class="history__text">{{item}}</text></ui-chip>
+      </view>
+    </view>
+    <view wx:if="{{hot.length}}" class="block">
+      <ui-section-header title="热搜榜" hint="大家都在看">
+        <view slot="action" class="block__fire"><ui-icon name="fire" size="36rpx" gradient /></view>
+      </ui-section-header>
+      <view class="hot">
+        <view wx:for="{{hot}}" wx:key="id" class="hot__item" hover-class="is-pressed" data-id="{{item.id}}" bindtap="onHot">
+          <view class="hot__rank"><ui-rank-badge rank="{{index + 1}}" /></view>
+          <text class="hot__title">{{item.title}}</text>
+          <view wx:if="{{item.badgeText}}" class="hot__badge"><ui-tag tone="{{item.badge}}">{{item.badgeText}}</ui-tag></view>
+          <text class="hot__heat">{{item.heatText}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

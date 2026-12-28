@@ -1,0 +1,146 @@
+// 设计变量：全站唯一的颜色、间距、圆角、字号、动效来源。
+// 页面和组件只能用 var(--xxx) 引用这里的变量，不要写死颜色值（tests/guards 会检查）。
+// 尺寸单位 rpx：750rpx = 屏幕宽度，约 2rpx = 1px。
+// 浅色为主；--immersive-* 只给全屏视频场景（推荐页、播放相关）使用。
+// 变量写在 mixin 里：页面通过 app.scss 的 page 选择器获得；
+// 不在页面树里的组件（如 custom-tab-bar）需要在自己的 :host 上 @include tokens。
+
+@mixin tokens {
+  // 色系「蜜桃樱」，设计理念见 docs/product/design.md，取值依据见 docs/specs/0008-visual-refresh.md
+
+  // 表面
+  --color-bg: #fbf6f8;            // 页面底：带一点暖粉的白
+  --color-surface: #ffffff;       // 卡片、面板
+  --color-surface-pressed: #f7eef2; // 按下态
+  --color-surface-muted: #f6eff2; // 输入框、占位图底
+  --color-line: #f0e6ea;          // 分隔线、描边
+  --color-mask: rgba(42, 28, 34, 0.48); // 弹层遮罩（暖调）
+  --aura-page: radial-gradient(120% 60% at 85% 0%, rgba(255, 126, 161, 0.18) 0%, rgba(176, 140, 255, 0.1) 40%, rgba(251, 246, 248, 0) 70%); // 页面顶部光晕
+
+  // 玻璃：浮在内容上的栏和弹层
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-blur: 40rpx;
+
+  // 文字（四级，暖调深色，不用纯黑）
+  --color-text-1: #2a1c22;        // 主文字：标题、正文
+  --color-text-2: #5b4a52;        // 次文字
+  --color-text-3: #9a8a91;        // 辅助信息：集数、时间
+  --color-text-4: #c9bcc2;        // 弱化：占位、禁用
+
+  // 主色：只用于主操作、选中、进度、品牌标识
+  --color-primary: #ff5c8a;
+  --color-primary-pressed: #e94877;
+  --color-primary-soft: #ffeaf1;  // 主色浅底：标签、选中底
+  --color-on-primary: #ffffff;
+  --color-accent: #a77bff;        // 丁香紫：渐变和少量点缀
+  --color-accent-soft: #f3edff;
+
+  // 品牌渐变：只给主按钮、头像光环、品牌标识
+  --gradient-brand: linear-gradient(120deg, #ff5c8a 0%, #a77bff 100%);
+  --gradient-brand-soft: linear-gradient(120deg, #ff7ea1 0%, #b08cff 100%); // 装饰用
+  --gradient-brand-wash: linear-gradient(120deg, #ffeaf1 0%, #f3edff 100%); // 浅色选中底
+
+  // 语义色
+  --color-coin: #8c6bff;          // 泡泡、价格：归入粉紫一族（轻盈、通透），不用橙色
+  --color-coin-soft: #f3edff;
+  --gradient-coin: linear-gradient(120deg, #c27bff 0%, #7c5cf0 100%);
+  --color-vip: #c79a5e;           // 浅底上的会员字色
+  --color-vip-soft: #fbf3e8;
+  --color-vip-line: #efdcc0;      // 浅底会员卡的描边（浅色场景里的会员入口）
+  --color-on-vip: #ebcb9c;        // 会员深底上的香槟金
+  --gradient-vip: linear-gradient(125deg, #2b2026 0%, #3f2e3a 55%, #5a4150 100%); // 会员卡底色
+  --gradient-vip-gold: linear-gradient(120deg, #f3dcb2 0%, #d9b37c 100%);         // 会员按钮
+  --color-on-vip-gold: #4a3420;
+  --color-success: #2bb673;
+  --color-success-soft: #e5f6ee;
+  --color-warning: #f5a524;
+  --color-danger: #f04e5e;        // 只用于收不回的操作（删除、退出登录）
+
+  // 剧集状态（组件只引用状态名，不直接挑红绿）
+  --color-tag-free: #2bb673;
+  --color-tag-new: #ff5c8a;
+  --color-tag-hot: #ff7a45;
+  --color-tag-vip: #c79a5e;
+  --color-tag-locked: #9a8a91;
+  --color-tag-finished: #6c8cff;
+
+  // 排行名次
+  --color-rank-1: #ff5c8a;
+  --color-rank-2: #ff8a65;
+  --color-rank-3: #ffb347;
+  --color-rank-other: #c9bcc2;
+
+  // 图片上的文字与浮层
+  --color-on-image: #ffffff;
+  --color-glass: rgba(255, 255, 255, 0.22);      // 图片上的半透明标签
+  --color-glass-dark: rgba(20, 12, 16, 0.36);    // 图片上的深色半透明标签
+  --scrim-image: linear-gradient(180deg, rgba(20, 12, 16, 0) 55%, rgba(20, 12, 16, 0.58) 100%);
+
+  // 阴影：轻、带主色调
+  --shadow-soft: 0 4rpx 16rpx rgba(122, 60, 90, 0.05);
+  --shadow-card: 0 12rpx 40rpx rgba(122, 60, 90, 0.08);
+  --shadow-float: 0 20rpx 60rpx rgba(122, 60, 90, 0.14);
+  --shadow-glow: 0 12rpx 32rpx rgba(255, 92, 138, 0.32);  // 主按钮光晕
+  --shadow-glow-vip: 0 12rpx 32rpx rgba(217, 179, 124, 0.36);
+
+  // 沉浸（深色）表面：推荐页、播放相关
+  --immersive-bg: #000000;
+  --immersive-surface: #1d181b;
+  --immersive-text-1: #ffffff;
+  --immersive-text-2: rgba(255, 255, 255, 0.8);
+  --immersive-text-3: rgba(255, 255, 255, 0.56);
+  --immersive-glass: rgba(255, 255, 255, 0.08);  // 深色场景的玻璃底（空状态图标等）
+  --immersive-line: rgba(255, 255, 255, 0.12);   // 深色场景的细描边
+  --immersive-ring: rgba(255, 126, 161, 0.2);   // 深色场景的品牌光圈
+  --aura-immersive: radial-gradient(90% 55% at 50% 45%, rgba(255, 92, 138, 0.2) 0%, rgba(167, 123, 255, 0.12) 45%, rgba(0, 0, 0, 0) 75%); // 深色页面中部光晕
+  --immersive-scrim: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.62) 100%);
+
+  // 间距（8rpx 网格）
+  --space-1: 8rpx;
+  --space-2: 16rpx;
+  --space-3: 24rpx;
+  --space-4: 32rpx;
+  --space-6: 48rpx;
+  --space-8: 64rpx;
+  --page-gutter: 32rpx;           // 页面左右边距
+
+  // 圆角（嵌套时内圆角 = 外圆角 − 内边距）
+  --radius-s: 12rpx;
+  --radius-m: 20rpx;
+  --radius-l: 28rpx;
+  --radius-xl: 40rpx;
+  --radius-pill: 999rpx;
+
+  // 控件高度
+  --control-s: 56rpx;
+  --control-m: 72rpx;
+  --control-l: 88rpx;
+
+  // 字号（按角色）
+  --font-display: 48rpx;          // 大数字、大标题
+  --font-title: 36rpx;            // 页面标题
+  --font-headline: 32rpx;         // 卡片标题、剧名
+  --font-body: 28rpx;             // 正文
+  --font-caption: 24rpx;          // 说明、集数
+  --font-tag: 20rpx;              // 角标
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 600;
+
+  // 动效
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); // 轻微回弹：追剧心形、选中
+  --scale-pressed: 0.97;          // 按下缩放
+
+  // 透明度
+  --opacity-disabled: 0.4;
+  --opacity-pressed: 0.7;
+
+  // 底部安全区与自定义 TabBar
+  --tabbar-height: 100rpx;
+  --safe-bottom: env(safe-area-inset-bottom);
+}

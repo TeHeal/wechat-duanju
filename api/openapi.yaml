@@ -1,0 +1,1182 @@
+openapi: 3.0.3
+info:
+  title: 短剧小程序 API
+  version: 0.1.0
+  description: |
+    前后端接口契约，唯一来源。修改后运行 scripts/gen-api.sh 重新生成两端代码。
+    所有响应都包在统一结构里：{ code, message, data }，code=0 表示成功。
+  license:
+    name: Apache-2.0
+servers:
+  - url: http://127.0.0.1:8088/api/v1
+    description: 本地开发
+paths:
+  /healthz:
+    get:
+      operationId: getHealth
+      summary: 存活检查
+      tags: [health]
+      security: []
+      responses:
+        '200':
+          description: 服务存活
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /auth/login:
+    post:
+      operationId: login
+      summary: 微信登录（用 wx.login 的 code 换令牌）
+      tags: [auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: 登录成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /me:
+    get:
+      operationId: getMe
+      summary: 当前用户资料
+      tags: [user]
+      responses:
+        '200':
+          description: 用户资料
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /me/profile:
+    put:
+      operationId: updateMyProfile
+      summary: 修改头像昵称
+      tags: [user]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProfileRequest'
+      responses:
+        '200':
+          description: 修改后的资料
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /me/avatar:
+    post:
+      operationId: uploadAvatar
+      summary: 上传头像图片
+      tags: [user]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: 头像地址
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AvatarResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /theater:
+    get:
+      operationId: getTheater
+      summary: 剧场首屏（轮播、分类）
+      tags: [drama]
+      responses:
+        '200':
+          description: 剧场首屏
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TheaterResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /dramas:
+    get:
+      operationId: listDramas
+      summary: 剧目列表
+      tags: [drama]
+      parameters:
+        - name: tab
+          in: query
+          schema:
+            type: string
+            enum: [featured, ranking, new, finished]
+            default: featured
+        - name: category
+          in: query
+          description: 分类 key，空表示全部
+          schema:
+            type: string
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 一页剧目
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DramaPageResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /dramas/search:
+    get:
+      operationId: searchDramas
+      summary: 按剧名、标签搜索
+      tags: [drama]
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 一页搜索结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DramaPageResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /dramas/{id}:
+    get:
+      operationId: getDrama
+      summary: 剧目详情与选集
+      tags: [drama]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 剧目详情
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DramaDetailResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /dramas/{id}/play:
+    get:
+      operationId: getPlayTicket
+      summary: 播放票据（跳转官方播放器所需参数与加密解锁数据）
+      tags: [play]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: serialNo
+          in: query
+          description: 从第几集开始，不传则从上次看到的集继续
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: 播放票据
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayTicketResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /dramas/{id}/episodes/{no}/access:
+    get:
+      operationId: getEpisodeAccess
+      summary: 判断某一集能不能看（播放器进入未解锁集时调用）
+      tags: [play]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: no
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: 判断结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EpisodeAccessResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /dramas/{id}/episodes/{no}/unlock:
+    post:
+      operationId: unlockEpisode
+      summary: 用泡泡解锁一集（已解锁直接返回；余额不足返回 402）
+      tags: [play]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: no
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: 解锁后的判断结果（含新的 lockData）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EpisodeAccessResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /wallet:
+    get:
+      operationId: getWallet
+      summary: 泡泡余额
+      tags: [wallet]
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /wallet/packs:
+    get:
+      operationId: listRechargePacks
+      summary: 充值档位
+      tags: [wallet]
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RechargePacksResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /wallet/recharge:
+    post:
+      operationId: createRecharge
+      summary: 生成充值参数（wx.requestVirtualPayment 所需，签名在后端完成）
+      tags: [wallet]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRechargeRequest'
+      responses:
+        '200':
+          description: 充值参数
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RechargeResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /wallet/recharge/{outTradeNo}/dev-pay:
+    post:
+      operationId: devPayRecharge
+      summary: 开发桩：直接到账（只在未配置支付密钥的 debug 模式可用，否则 404）
+      tags: [wallet]
+      parameters:
+        - name: outTradeNo
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 到账后的余额
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /wallet/txns:
+    get:
+      operationId: listWalletTxns
+      summary: 泡泡流水
+      tags: [wallet]
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletTxnPageResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /dramas/{id}/me:
+    get:
+      operationId: getDramaRelation
+      summary: 我和这部剧的关系（是否追剧、看到第几集）
+      tags: [follow]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DramaRelationResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /dramas/{id}/follow:
+    put:
+      operationId: followDrama
+      summary: 加入追剧（幂等）
+      tags: [follow]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DramaRelationResponse'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: unfollowDrama
+      summary: 取消追剧（幂等）
+      tags: [follow]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DramaRelationResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /me/follows:
+    get:
+      operationId: listFollows
+      summary: 我的追剧（有更新的在前）
+      tags: [follow]
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatchPageResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /me/history:
+    get:
+      operationId: listHistory
+      summary: 最近观看（按观看时间倒序）
+      tags: [follow]
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatchPageResponse'
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: reportWatch
+      summary: 上报看到第几集（播放器切集时调用）
+      tags: [follow]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportWatchRequest'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: clearHistory
+      summary: 清空最近观看
+      tags: [follow]
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          $ref: '#/components/responses/Error'
+  /client/events:
+    post:
+      operationId: reportClientEvent
+      summary: 上报客户端异常（例如播放器报错），只写服务端日志，用于排障
+      tags: [health]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClientEventRequest'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          $ref: '#/components/responses/Error'
+  /member:
+    get:
+      operationId: getMembership
+      summary: 我的会员状态
+      tags: [member]
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MembershipResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /member/plans:
+    get:
+      operationId: listMemberPlans
+      summary: 会员套餐
+      tags: [member]
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MemberPlansResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /member/orders:
+    post:
+      operationId: createMemberOrder
+      summary: 下单购买会员，返回调起虚拟支付（道具直购）的参数
+      tags: [member]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMemberOrderRequest'
+      responses:
+        '200':
+          description: 支付参数
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RechargeResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /member/orders/{outTradeNo}/confirm:
+    post:
+      operationId: confirmMemberOrder
+      summary: 确认支付并开通会员（幂等）；还没付款返回 409
+      tags: [member]
+      parameters:
+        - name: outTradeNo
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 开通后的会员状态
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MembershipResponse'
+        default:
+          $ref: '#/components/responses/Error'
+  /feed:
+    get:
+      operationId: getFeed
+      summary: 推荐片段流
+      tags: [drama]
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 一页片段
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeedPageResponse'
+        default:
+          $ref: '#/components/responses/Error'
+components:
+  parameters:
+    Cursor:
+      name: cursor
+      in: query
+      description: 上一页返回的 nextCursor，第一页不传
+      schema:
+        type: string
+    Limit:
+      name: limit
+      in: query
+      description: 每页条数，默认 20，最大 50
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 50
+  responses:
+    Error:
+      description: 错误。code 默认等于 HTTP 状态码，message 是可以直接给用户看的中文
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Envelope:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: integer
+          description: 0 表示成功，其他为错误码
+        message:
+          type: string
+    Health:
+      type: object
+      required: [status, version]
+      properties:
+        status:
+          type: string
+          example: ok
+        version:
+          type: string
+          description: 程序版本（构建时的 git 提交号，本地运行为 dev）
+          example: dev
+    HealthResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/Health'
+    ErrorResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          properties:
+            data:
+              type: object
+              description: 部分错误附带的结构化信息（例如泡泡不足时的差额）
+              additionalProperties: true
+    LoginRequest:
+      type: object
+      required: [code]
+      properties:
+        code:
+          type: string
+          description: wx.login 得到的 code
+    Login:
+      type: object
+      required: [token, expiresIn, user]
+      properties:
+        token:
+          type: string
+        expiresIn:
+          type: integer
+          description: 令牌有效期（秒）
+        user:
+          $ref: '#/components/schemas/User'
+    LoginResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/Login'
+    User:
+      type: object
+      required: [id, nickname, avatarUrl, createdAt]
+      properties:
+        id:
+          type: string
+        nickname:
+          type: string
+          description: 空字符串表示还没设置
+        avatarUrl:
+          type: string
+          description: 空字符串表示还没设置
+        createdAt:
+          type: string
+          format: date-time
+    UserResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/User'
+    UpdateProfileRequest:
+      type: object
+      properties:
+        nickname:
+          type: string
+          description: 1～20 个字
+        avatarUrl:
+          type: string
+          description: 只能是 /me/avatar 返回的地址
+    Avatar:
+      type: object
+      required: [url]
+      properties:
+        url:
+          type: string
+    AvatarResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/Avatar'
+    DramaCard:
+      type: object
+      required: [id, title, coverUrl, tags, status, totalEpisodes, heat, badge]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        coverUrl:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        status:
+          type: string
+          enum: [ongoing, finished]
+        totalEpisodes:
+          type: integer
+        heat:
+          type: integer
+          description: 热度（播放量级的综合指标）
+        badge:
+          type: string
+          enum: [none, new, hot, finished]
+          description: 封面角标
+    Episode:
+      type: object
+      required: [no, free, durationSec]
+      properties:
+        no:
+          type: integer
+          description: 第几集，从 1 开始（等于播放器 serialNo）
+        free:
+          type: boolean
+        durationSec:
+          type: integer
+    DramaDetail:
+      allOf:
+        - $ref: '#/components/schemas/DramaCard'
+        - type: object
+          required: [description, category, freeEpisodes, price, mediaDramaId, srcAppid, episodes]
+          properties:
+            description:
+              type: string
+            category:
+              type: string
+            freeEpisodes:
+              type: integer
+              description: 前几集免费
+            price:
+              type: integer
+              description: 每集解锁需要的泡泡
+            mediaDramaId:
+              type: string
+              description: 微信媒资剧目 ID，空表示还没上传到媒资
+            srcAppid:
+              type: string
+            episodes:
+              type: array
+              items:
+                $ref: '#/components/schemas/Episode'
+    Category:
+      type: object
+      required: [key, name]
+      properties:
+        key:
+          type: string
+        name:
+          type: string
+    Theater:
+      type: object
+      required: [banners, categories]
+      properties:
+        banners:
+          type: array
+          items:
+            $ref: '#/components/schemas/DramaCard'
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+    FeedClip:
+      type: object
+      required: [id, drama, episodeNo, videoUrl, posterUrl, description]
+      properties:
+        id:
+          type: string
+        drama:
+          $ref: '#/components/schemas/DramaCard'
+        episodeNo:
+          type: integer
+        videoUrl:
+          type: string
+          description: 片段视频地址，空表示只有封面
+        posterUrl:
+          type: string
+        description:
+          type: string
+    DramaPage:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/DramaCard'
+        nextCursor:
+          type: string
+          description: 空字符串表示没有更多
+    FeedPage:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeedClip'
+        nextCursor:
+          type: string
+    TheaterResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/Theater'
+    DramaPageResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/DramaPage'
+    DramaDetailResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/DramaDetail'
+    PlayTicket:
+      type: object
+      required: [dramaId, srcAppid, lockData, freeEpisodes, totalEpisodes, price, expireAt]
+      properties:
+        dramaId:
+          type: string
+          description: 媒资管理的剧目 ID（播放器用），不是我们的剧目 ID
+        srcAppid:
+          type: string
+        serialNo:
+          type: integer
+          description: 从第几集开始；没有表示从上次看到的集继续
+        lockData:
+          type: string
+          description: 后端加密的全剧解锁状态，原样交给 pm.setCanPlaySerialList({ data })
+        freeEpisodes:
+          type: integer
+        totalEpisodes:
+          type: integer
+        price:
+          type: integer
+          description: 每集解锁需要的泡泡
+        expireAt:
+          type: integer
+          description: lockData 过期时间（秒级时间戳）
+    EpisodeAccess:
+      type: object
+      required: [serialNo, canPlay, lockData, price]
+      properties:
+        serialNo:
+          type: integer
+        canPlay:
+          type: boolean
+        lockData:
+          type: string
+          description: 加密的全剧最新解锁状态，原样交给 pm.isCanPlay({ serialNo, data })
+        price:
+          type: integer
+        balance:
+          type: integer
+          description: 解锁扣费后的泡泡总余额（含赠送）。只有本次真的扣了泡泡、且微信返回了余额时才有；前端据此更新余额，不用再查一次
+    PlayTicketResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/PlayTicket'
+    EpisodeAccessResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/EpisodeAccess'
+    Wallet:
+      type: object
+      required: [balance, presentBalance]
+      properties:
+        balance:
+          type: integer
+          description: 泡泡余额（含赠送）
+        presentBalance:
+          type: integer
+          description: 其中赠送的部分
+    RechargePack:
+      type: object
+      required: [id, priceFen, coins, tag]
+      properties:
+        id:
+          type: string
+        priceFen:
+          type: integer
+          description: 价格（分）
+        coins:
+          type: integer
+        tag:
+          type: string
+          description: 角标文字，如"热门"，空表示没有
+    RechargePacks:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/RechargePack'
+    CreateRechargeRequest:
+      type: object
+      required: [packId]
+      properties:
+        packId:
+          type: string
+    Recharge:
+      type: object
+      required: [outTradeNo, mode, signData, paySig, signature, devPay]
+      properties:
+        outTradeNo:
+          type: string
+        mode:
+          type: string
+          description: wx.requestVirtualPayment 的 mode（short_series_coin 充值 / short_series_goods 道具直购）
+        signData:
+          type: string
+          description: 原样传给 wx.requestVirtualPayment
+        paySig:
+          type: string
+        signature:
+          type: string
+        devPay:
+          type: boolean
+          description: true 表示开发桩：不调微信支付，改调 dev-pay 接口直接到账
+    WalletTxn:
+      type: object
+      required: [id, kind, coins, title, createdAt]
+      properties:
+        id:
+          type: string
+        kind:
+          type: string
+          enum: [recharge, unlock, gift]
+        coins:
+          type: integer
+          description: 变动的泡泡数，收入为正、支出为负
+        title:
+          type: string
+          description: 说明，如"解锁《xx》第 3 集"
+        createdAt:
+          type: integer
+          description: 秒级时间戳
+    WalletTxnPage:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/WalletTxn'
+        nextCursor:
+          type: string
+    WalletResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/Wallet'
+    RechargePacksResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/RechargePacks'
+    RechargeResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/Recharge'
+    WalletTxnPageResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/WalletTxnPage'
+    DramaRelation:
+      type: object
+      required: [following, lastSerialNo]
+      properties:
+        following:
+          type: boolean
+        lastSerialNo:
+          type: integer
+          description: 上次看到第几集，0 表示没看过
+    WatchItem:
+      type: object
+      required: [drama, lastSerialNo, hasUpdate, at]
+      properties:
+        drama:
+          $ref: '#/components/schemas/DramaCard'
+        lastSerialNo:
+          type: integer
+          description: 上次看到第几集，0 表示没看过
+        hasUpdate:
+          type: boolean
+          description: 追剧列表里：上次看过之后有新剧集
+        at:
+          type: integer
+          description: 秒级时间戳：追剧列表是追剧时间，最近观看是观看时间
+    WatchPage:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/WatchItem'
+        nextCursor:
+          type: string
+          description: 空字符串表示没有更多
+    ClientEventRequest:
+      type: object
+      required: [where, event]
+      properties:
+        where:
+          type: string
+          maxLength: 64
+          description: 出错位置，例如 player
+        event:
+          type: string
+          maxLength: 64
+          description: 事件名，例如播放器的 REQUEST_ERROR、VIDEO_ERROR
+        detail:
+          type: string
+          maxLength: 2000
+          description: 附加信息（JSON 字符串），不要放隐私数据
+    ReportWatchRequest:
+      type: object
+      required: [dramaId, serialNo]
+      properties:
+        dramaId:
+          type: string
+          description: 我们的剧目 ID
+        serialNo:
+          type: integer
+          minimum: 1
+    DramaRelationResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/DramaRelation'
+    WatchPageResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/WatchPage'
+    Membership:
+      type: object
+      required: [active, expireAt]
+      properties:
+        active:
+          type: boolean
+        expireAt:
+          type: integer
+          description: 到期时间（秒级时间戳），0 表示从未开通
+    MemberPlan:
+      type: object
+      required: [id, name, days, priceFen, tag]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          description: 如"月卡"
+        days:
+          type: integer
+        priceFen:
+          type: integer
+          description: 价格（分）
+        tag:
+          type: string
+          description: 角标文字，如"热门"，空表示没有
+    MemberPlans:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/MemberPlan'
+    CreateMemberOrderRequest:
+      type: object
+      required: [planId]
+      properties:
+        planId:
+          type: string
+    MembershipResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/Membership'
+    MemberPlansResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/MemberPlans'
+    FeedPageResponse:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: '#/components/schemas/FeedPage'
+security:
+  - bearerAuth: []

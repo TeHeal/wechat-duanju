@@ -1,0 +1,179 @@
+@import '../../styles/tokens.scss';
+@import '../../styles/mixins.scss';
+
+// 组件渲染在插件页面里，拿不到 page 上的变量，这里单独引入。
+// CSS 变量会继承给子组件，所以这里用到的 ui-button / ui-tag / ui-icon 也能拿到变量。
+:host {
+  @include tokens;
+}
+
+.charge {
+  padding: var(--space-4) var(--page-gutter) calc(var(--space-4) + var(--safe-bottom));
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: var(--aura-page) no-repeat, var(--color-surface);
+  background-size: 100% 360rpx, auto;
+  color: var(--color-text-1);
+}
+
+.charge__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.charge__title {
+  font-size: var(--font-title);
+  font-weight: var(--weight-bold);
+}
+
+.charge__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-s);
+  height: var(--control-s);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-3);
+  background: var(--color-surface-muted);
+}
+
+.charge__close.is-pressed {
+  opacity: var(--opacity-pressed);
+}
+
+.charge__price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+}
+
+.charge__num {
+  font-size: calc(var(--font-display) * 1.4);
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+  @include gradient-text(var(--gradient-coin));
+  @include tabular;
+}
+
+.charge__unit {
+  font-size: var(--font-body);
+  color: var(--color-coin);
+}
+
+.charge__hint {
+  margin-top: var(--space-1);
+  font-size: var(--font-caption);
+  color: var(--color-text-3);
+}
+
+// 余额：泡泡浅底卡片
+.charge__wallet {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius-l);
+  background: var(--color-coin-soft);
+}
+
+.charge__coin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: var(--radius-pill);
+  color: var(--color-on-primary);
+  background: var(--gradient-coin);
+}
+
+.charge__wallet-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.charge__wallet-label {
+  font-size: var(--font-caption);
+  color: var(--color-text-3);
+}
+
+.charge__wallet-value {
+  font-size: var(--font-headline);
+  font-weight: var(--weight-bold);
+  @include tabular;
+}
+
+.charge__wallet-unit {
+  font-size: var(--font-caption);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-2);
+}
+
+.charge__primary {
+  margin-top: var(--space-4);
+}
+
+// 会员入口：深底 + 香槟金
+.charge__vip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-l);
+  // 弹窗里会员只是次要入口：浅香槟底 + 金色点缀，不用深色大色块抢主按钮
+  color: var(--color-text-1);
+  background: var(--color-vip-soft);
+  box-shadow: inset 0 0 0 2rpx var(--color-vip-line);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.charge__vip.is-pressed {
+  transform: scale(var(--scale-pressed));
+}
+
+.charge__vip-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: var(--radius-pill);
+  color: var(--color-on-vip-gold);
+  background: var(--gradient-vip-gold);
+}
+
+.charge__vip-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.charge__vip-title {
+  font-size: var(--font-body);
+  font-weight: var(--weight-bold);
+}
+
+.charge__vip-desc {
+  margin-top: 4rpx;
+  font-size: var(--font-caption);
+  color: var(--color-vip);
+  @include ellipsis;
+}
+
+.charge__vip-btn {
+  flex-shrink: 0;
+}
+
+.charge__secondary {
+  margin-top: var(--space-2);
+  padding: var(--space-2) 0;
+  text-align: center;
+  font-size: var(--font-body);
+  color: var(--color-text-3);
+}
+
+.charge__secondary.is-pressed {
+  opacity: var(--opacity-pressed);
+}

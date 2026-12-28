@@ -1,0 +1,72 @@
+@import '../../../styles/mixins.scss';
+
+.drama-hero {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--space-8) * 2 + var(--space-4)) var(--page-gutter) calc(var(--space-8) + var(--space-4));
+}
+
+.drama-hero__bg {
+  position: absolute;
+  inset: -40rpx;
+  width: calc(100% + 80rpx);
+  height: calc(100% + 80rpx);
+  filter: blur(40rpx) saturate(1.3);
+  transform: scale(1.1);
+}
+
+// 上深下透，底部柔和过渡到页面底色
+.drama-hero__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--color-glass-dark) 0%, var(--color-glass-dark) 60%, var(--color-mask) 100%);
+}
+
+.drama-hero__body {
+  position: relative;
+  display: flex;
+  gap: var(--space-4);
+}
+
+.drama-hero__cover {
+  width: 220rpx;
+  flex-shrink: 0;
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-float);
+}
+
+.drama-hero__info {
+  flex: 1;
+  min-width: 0;
+  padding-top: var(--space-2);
+  color: var(--color-on-image);
+}
+
+.drama-hero__title {
+  @include clamp(2);
+  font-size: var(--font-title);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+}
+
+.drama-hero__meta {
+  margin-top: var(--space-2);
+  font-size: var(--font-caption);
+  color: var(--immersive-text-2);
+}
+
+.drama-hero__heat {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  margin-top: var(--space-1);
+  font-size: var(--font-caption);
+  color: var(--color-tag-hot);
+}
+
+.drama-hero__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+}

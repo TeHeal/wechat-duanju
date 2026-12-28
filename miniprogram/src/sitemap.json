@@ -1,0 +1,6 @@
+{
+  "rules": [
+    { "action": "disallow", "page": "packages/dev/components/index" },
+    { "action": "allow", "page": "*" }
+  ]
+}

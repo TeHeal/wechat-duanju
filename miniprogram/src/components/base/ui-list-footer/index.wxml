@@ -1,0 +1,5 @@
+<view class="ui-list-footer {{immersive ? 'is-immersive' : ''}}">
+  <ui-spinner wx:if="{{state === 'loading'}}" size="s" delay="{{0}}" />
+  <view wx:elif="{{state === 'error'}}" class="ui-list-footer__retry" bindtap="onRetry">加载失败，点我重试</view>
+  <view wx:elif="{{state === 'end'}}" class="ui-list-footer__end">{{endText}}</view>
+</view>

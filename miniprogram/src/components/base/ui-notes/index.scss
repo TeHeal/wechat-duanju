@@ -1,0 +1,27 @@
+.ui-notes {
+  font-size: var(--font-caption);
+  line-height: 1.7;
+  color: var(--color-text-3);
+}
+
+.ui-notes__title {
+  margin-bottom: var(--space-1);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-2);
+}
+
+.ui-notes__item {
+  position: relative;
+  padding-left: var(--space-3);
+}
+
+.ui-notes__item::before {
+  content: '';
+  position: absolute;
+  left: 4rpx;
+  top: 0.75em;
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: var(--color-text-4);
+}

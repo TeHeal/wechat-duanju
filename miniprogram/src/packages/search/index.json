@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "drama-row": "/components/biz/drama-row/index"
+  }
+}

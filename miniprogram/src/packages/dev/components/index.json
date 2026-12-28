@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "组件演示",
+  "usingComponents": {
+    "asset-card": "/components/biz/asset-card/index",
+    "price-option": "/components/biz/price-option/index",
+    "follow-button": "/components/biz/follow-button/index"
+  }
+}

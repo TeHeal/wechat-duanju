@@ -1,0 +1,23 @@
+@import '../../../styles/mixins.scss';
+
+.settings {
+  min-height: 100vh;
+  padding-bottom: calc(var(--space-8) + var(--safe-bottom));
+}
+
+.settings__body {
+  padding: var(--space-3) var(--page-gutter) 0;
+}
+
+// 每组一张白色圆角卡片，组与组之间由区块标题隔开
+.settings__group {
+  @include card;
+  overflow: hidden;
+  margin-bottom: var(--space-6);
+}
+
+.settings__footer {
+  text-align: center;
+  font-size: var(--font-caption);
+  color: var(--color-text-4);
+}

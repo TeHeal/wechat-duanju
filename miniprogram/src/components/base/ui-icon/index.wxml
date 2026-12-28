@@ -1,0 +1,1 @@
+<view class="ui-icon ui-icon--{{name}} {{gradient ? 'is-gradient' : ''}}" style="width:{{size}};height:{{size}}"></view>

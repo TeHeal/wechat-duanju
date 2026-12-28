@@ -1,0 +1,3 @@
+<view class="ui-chip {{active ? 'is-active' : ''}}" hover-class="is-pressed" hover-stay-time="80" bindtap="onTap" aria-role="button" aria-selected="{{active}}">
+  <slot />
+</view>

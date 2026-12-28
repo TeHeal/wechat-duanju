@@ -1,0 +1,48 @@
+<view class="tab-page follow">
+  <ui-nav-bar title="追剧" align="left" back="{{false}}" />
+  <view class="follow__tabs">
+    <ui-tabs tabs="{{tabs}}" active="{{active}}" bind:change="onTabChange" />
+    <view wx:if="{{active === 1 && history.items.length}}" class="follow__clear" hover-class="is-pressed" bindtap="onClearHistory" aria-role="button" aria-label="清空最近观看">
+      <ui-icon name="trash" size="32rpx" />
+    </view>
+  </view>
+
+  <!-- 两个列表都保留，用 hidden 切换，切回来不用重建 -->
+  <view hidden="{{active !== 0}}">
+  <ui-state
+    status="{{following.status}}"
+    error="{{following.error}}"
+    skeleton="rows"
+    empty-icon="follow"
+    empty-title="还没有追剧"
+    empty-hint="在剧场找到喜欢的剧，点「追剧」就会出现在这里"
+    empty-action-text="去剧场看看"
+    bind:retry="onRetry"
+    bind:action="goTheater"
+  >
+    <view class="follow__list">
+      <watch-row wx:for="{{following.items}}" wx:key="id" item="{{item}}" bind:open="onOpen" bind:play="onPlay" />
+    </view>
+    <ui-list-footer state="{{following.footer}}" bind:retry="onRetry" />
+  </ui-state>
+  </view>
+
+  <view hidden="{{active !== 1}}">
+  <ui-state
+    status="{{history.status}}"
+    error="{{history.error}}"
+    skeleton="rows"
+    empty-icon="history"
+    empty-title="还没有看过的剧"
+    empty-hint="看过的剧会记在这里，方便接着看"
+    empty-action-text="去剧场看看"
+    bind:retry="onRetry"
+    bind:action="goTheater"
+  >
+    <view class="follow__list">
+      <watch-row wx:for="{{history.items}}" wx:key="id" item="{{item}}" bind:open="onOpen" bind:play="onPlay" />
+    </view>
+    <ui-list-footer state="{{history.footer}}" bind:retry="onRetry" />
+  </ui-state>
+  </view>
+</view>

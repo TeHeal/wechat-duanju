@@ -1,0 +1,8 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "episode-grid": "/components/biz/episode-grid/index",
+    "drama-hero": "/components/biz/drama-hero/index",
+    "follow-button": "/components/biz/follow-button/index"
+  }
+}

@@ -1,0 +1,1 @@
+<view wx:if="{{visible}}" class="ui-spinner ui-spinner--{{size}} {{inherit ? 'ui-spinner--inherit' : ''}}" aria-role="progressbar" aria-label="加载中"></view>

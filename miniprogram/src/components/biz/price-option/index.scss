@@ -1,0 +1,99 @@
+@import '../../../styles/mixins.scss';
+
+.price-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 200rpx;
+  padding: var(--space-4) var(--space-2) var(--space-3);
+  border-radius: var(--radius-l);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft), inset 0 0 0 2rpx var(--color-line);
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out);
+  --po-c: var(--color-primary);
+  --po-wash: var(--gradient-brand-wash);
+  --po-tag: var(--gradient-brand);
+}
+
+.price-option--vip {
+  --po-c: var(--color-vip);
+  --po-wash: linear-gradient(160deg, var(--color-vip-soft) 0%, var(--color-surface) 100%);
+  --po-tag: var(--gradient-vip);
+}
+
+.price-option.is-pressed {
+  transform: scale(var(--scale-pressed));
+}
+
+.price-option.is-selected {
+  background: var(--po-wash);
+  box-shadow: var(--shadow-card), inset 0 0 0 3rpx var(--po-c);
+}
+
+.price-option__tag {
+  position: absolute;
+  top: -14rpx;
+  left: -2rpx;
+  padding: 4rpx 14rpx;
+  border-radius: var(--radius-m) var(--radius-m) var(--radius-m) 4rpx;
+  background: var(--po-tag);
+  font-size: var(--font-tag);
+  font-weight: var(--weight-medium);
+  color: var(--color-on-primary);
+}
+
+.price-option--vip .price-option__tag {
+  color: var(--color-on-vip);
+}
+
+.price-option__label {
+  font-size: var(--font-body);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+
+.price-option__value {
+  @include tabular;
+  margin-top: var(--space-1);
+  max-width: 100%;
+  white-space: nowrap;
+  font-size: 40rpx;
+  letter-spacing: -1rpx;
+  font-weight: var(--weight-bold);
+  color: var(--color-text-1);
+}
+
+.price-option.is-selected .price-option__value {
+  color: var(--po-c);
+}
+
+.price-option__prefix,
+.price-option__unit {
+  margin: 0 2rpx;
+  font-size: var(--font-tag);
+  letter-spacing: 0;
+  font-weight: var(--weight-medium);
+}
+
+.price-option__sub {
+  margin-top: 4rpx;
+  font-size: var(--font-caption);
+  color: var(--color-text-3);
+}
+
+.price-option__check {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40rpx;
+  height: 36rpx;
+  border-radius: var(--radius-m) 0 var(--radius-l) 0;
+  background: var(--po-c);
+  color: var(--color-on-primary);
+}

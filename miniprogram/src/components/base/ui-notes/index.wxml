@@ -1,0 +1,4 @@
+<view class="ui-notes">
+  <view wx:if="{{title}}" class="ui-notes__title">{{title}}</view>
+  <view wx:for="{{items}}" wx:key="*this" class="ui-notes__item">{{item}}</view>
+</view>

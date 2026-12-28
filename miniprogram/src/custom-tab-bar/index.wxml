@@ -1,0 +1,16 @@
+<view class="tab-bar {{immersive ? 'is-immersive' : ''}}">
+  <view
+    wx:for="{{list}}"
+    wx:key="path"
+    class="tab-bar__item {{selected === index ? 'is-selected' : ''}}"
+    data-index="{{index}}"
+    bindtap="onTap"
+    aria-role="tab"
+    aria-selected="{{selected === index}}"
+  >
+    <view class="tab-bar__icon {{selected === index ? 'is-active' : ''}}">
+      <ui-icon name="{{selected === index ? item.activeIcon : item.icon}}" size="52rpx" gradient="{{selected === index && !immersive}}" />
+    </view>
+    <view class="tab-bar__text">{{item.text}}</view>
+  </view>
+</view>

@@ -1,0 +1,149 @@
+<view class="demo">
+  <view class="demo__section">
+    <view class="demo__title">颜色</view>
+    <view class="demo__swatches">
+      <view wx:for="{{swatches}}" wx:key="name" class="demo__swatch">
+        <view class="demo__chip" style="background: var({{item.name}})"></view>
+        <view class="demo__chip-name">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="demo__section">
+    <view class="demo__title">按钮</view>
+    <view class="demo__row">
+      <ui-button bind:press="onPress">主要操作</ui-button>
+      <ui-button type="secondary" bind:press="onPress">次要</ui-button>
+      <ui-button type="ghost" bind:press="onPress">幽灵</ui-button>
+    </view>
+    <view class="demo__row">
+      <ui-button type="coin" size="s">泡泡解锁</ui-button>
+      <ui-button type="vip" size="s">开通会员</ui-button>
+      <ui-button type="danger" size="s">退出登录</ui-button>
+    </view>
+    <view class="demo__row">
+      <ui-button loading="{{loading}}" bind:press="onLoadingPress">点我加载</ui-button>
+      <ui-button disabled disabled-reason="余额不足，先去充值">不可用</ui-button>
+    </view>
+    <view class="demo__row">
+      <ui-button block size="l" bind:press="onPress">整行大按钮</ui-button>
+    </view>
+  </view>
+
+  <view class="demo__section">
+    <view class="demo__title">图标</view>
+    <view class="demo__icons">
+      <view wx:for="{{icons}}" wx:key="*this" class="demo__icon">
+        <ui-icon name="{{item}}" size="48rpx" />
+        <view class="demo__icon-name">{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="demo__section">
+    <view class="demo__title">标签、胶囊、名次</view>
+    <view class="demo__row">
+      <ui-tag tone="new">新剧</ui-tag><ui-tag tone="hot" icon="fire">热播</ui-tag><ui-tag tone="free">免费</ui-tag>
+      <ui-tag tone="finished">已完结</ui-tag><ui-tag tone="vip" variant="solid" icon="vip">VIP</ui-tag><ui-tag variant="gradient">限时</ui-tag>
+    </view>
+    <view class="demo__row">
+      <ui-chip active>全部</ui-chip><ui-chip>甜宠</ui-chip><ui-chip>逆袭</ui-chip><ui-chip>悬疑</ui-chip>
+    </view>
+    <view class="demo__row">
+      <ui-rank-badge rank="{{1}}" /><ui-rank-badge rank="{{2}}" /><ui-rank-badge rank="{{3}}" /><ui-rank-badge rank="{{4}}" />
+    </view>
+  </view>
+
+  <view class="demo__section">
+    <ui-section-header title="区块标题" hint="说明文字" action-text="更多" bind:action="onPress" />
+    <ui-search-bar readonly placeholder="搜索剧名、演员" bind:press="onPress" />
+    <view class="demo__row demo__row--top">
+      <ui-avatar ring editable />
+      <ui-avatar size="96rpx" />
+    </view>
+  </view>
+
+  <view class="demo__section">
+    <view class="demo__title">资产卡</view>
+    <view class="demo__grid">
+      <asset-card theme="coin" icon="bubble" label="泡泡余额" value="1,280" sub="去充值" />
+      <asset-card theme="vip" icon="vip" label="追剧会员" value="至 2027-01-25" badge="生效中" />
+    </view>
+    <view class="demo__gap"></view>
+    <asset-card theme="vip" size="l" icon="vip" label="追剧会员" value="开通会员，全场免费看" sub="一次开通，有效期内所有剧集直接播放" />
+  </view>
+
+  <view class="demo__section">
+    <view class="demo__title">价格卡</view>
+    <view class="demo__grid demo__grid--3">
+      <price-option tone="vip" label="周卡" prefix="¥" value="1.90" sub="每天 ¥0.28" />
+      <price-option tone="vip" label="月卡" prefix="¥" value="3.90" sub="每天 ¥0.13" tag="热门" selected />
+      <price-option tone="vip" label="年卡" prefix="¥" value="29" sub="每天 ¥0.08" tag="超值" />
+    </view>
+    <view class="demo__grid demo__grid--3 demo__gap">
+      <price-option value="600" unit="泡泡" sub="¥6" />
+      <price-option value="3000" unit="泡泡" sub="¥30" tag="多送 10%" selected />
+      <price-option value="6800" unit="泡泡" sub="¥68" />
+    </view>
+  </view>
+
+  <view class="demo__section">
+    <view class="demo__title">追剧按钮、骨架屏、说明</view>
+    <view class="demo__row">
+      <follow-button following="{{followed}}" bind:toggle="onFollow" />
+      <view class="demo__dark"><follow-button immersive following="{{followed}}" bind:toggle="onFollow" /></view>
+    </view>
+    <ui-skeleton type="rows" count="{{2}}" />
+    <ui-notes items="{{notes}}" />
+  </view>
+
+  <view class="demo__section">
+    <view class="demo__title">页签</view>
+    <ui-tabs tabs="{{tabs}}" active="{{tab}}" bind:change="onTab" />
+  </view>
+
+  <view class="demo__section">
+    <view class="demo__title">图片（3:4 封面，第二张模拟加载失败）</view>
+    <view class="demo__covers">
+      <view class="demo__cover"><ui-image src="https://res.wx.qq.com/a/wx_fed/assets/res/OTE0YTAw.png" ratio="3:4" /></view>
+      <view class="demo__cover"><ui-image src="https://invalid.example.com/none.jpg" ratio="3:4" /></view>
+      <view class="demo__cover"><ui-image src="" ratio="3:4" /></view>
+    </view>
+  </view>
+
+  <view class="demo__section">
+    <view class="demo__title">加载、空状态、错误</view>
+    <view class="demo__row"><ui-spinner size="s" delay="{{0}}" /><ui-spinner delay="{{0}}" /><ui-spinner size="l" delay="{{0}}" /></view>
+    <ui-empty compact icon="follow" title="还没有追剧" hint="在剧场找到喜欢的剧，点「追剧」就会出现在这里" action-text="去剧场看看" />
+    <ui-error compact error="{{networkError}}" bind:retry="onPress" />
+    <ui-error compact error="{{faultError}}" bind:retry="onPress" />
+  </view>
+
+  <view class="demo__section">
+    <view class="demo__title">列表底部</view>
+    <ui-list-footer state="loading" />
+    <ui-list-footer state="error" bind:retry="onPress" />
+    <ui-list-footer state="end" />
+  </view>
+
+  <view class="demo__section demo__section--flush">
+    <view class="demo__title demo__title--pad">列表行</view>
+    <ui-cell icon="wallet" title="我的钱包" value="1,280 泡泡" />
+    <ui-cell icon="setting" title="关于" value="v0.1.0" arrow="{{false}}" />
+  </view>
+
+  <view class="demo__section">
+    <view class="demo__title">底部面板</view>
+    <ui-button type="ghost" bind:press="openSheet">打开底部面板</ui-button>
+  </view>
+
+  <view class="demo__section demo__section--flush">
+    <view class="demo__title demo__title--pad">解锁面板（播放器里的半屏弹窗）</view>
+    <charge-dialog id="charge-ok" serial-no="{{11}}" />
+    <charge-dialog id="charge-lack" serial-no="{{12}}" />
+  </view>
+
+  <ui-sheet show="{{sheet}}" title="选择充值档位" bind:close="closeSheet">
+    <view class="demo__sheet-body">底部面板示例。</view>
+  </ui-sheet>
+</view>

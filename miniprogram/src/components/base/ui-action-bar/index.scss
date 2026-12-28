@@ -1,0 +1,21 @@
+.ui-action-bar,
+.ui-action-bar__placeholder {
+  box-sizing: border-box;
+  min-height: calc(var(--control-l) + var(--space-3) * 2 + var(--safe-bottom));
+}
+
+.ui-action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--page-gutter) calc(var(--space-3) + var(--safe-bottom));
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+  box-shadow: 0 -1rpx 0 var(--color-line), var(--shadow-soft);
+}

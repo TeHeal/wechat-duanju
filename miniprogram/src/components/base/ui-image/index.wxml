@@ -1,0 +1,15 @@
+<view class="ui-image ui-image--r-{{radius}}" style="padding-top:{{padTop}}">
+  <image
+    wx:if="{{src && !failed}}"
+    class="ui-image__img {{loaded ? 'is-loaded' : ''}}"
+    src="{{src}}"
+    mode="{{mode}}"
+    lazy-load="{{lazy}}"
+    bindload="onLoad"
+    binderror="onError"
+  />
+  <view wx:if="{{failed || !src}}" class="ui-image__fallback">
+    <ui-icon name="image" size="48rpx" />
+  </view>
+  <slot />
+</view>

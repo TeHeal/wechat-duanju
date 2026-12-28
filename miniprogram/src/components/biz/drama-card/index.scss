@@ -1,0 +1,56 @@
+@import '../../../styles/mixins.scss';
+
+.drama-card {
+  display: block;
+  min-width: 0;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.drama-card.is-pressed {
+  transform: scale(var(--scale-pressed));
+}
+
+// 封面：大圆角 + 带色调的轻阴影
+.drama-card__cover {
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
+}
+
+.drama-card__badge {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+}
+
+.drama-card__scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  padding: 40rpx var(--space-2) var(--space-1);
+  color: var(--color-on-image);
+  background: var(--scrim-image);
+}
+
+.drama-card__heat {
+  font-size: var(--font-tag);
+  @include tabular;
+}
+
+.drama-card__title {
+  margin-top: var(--space-2);
+  font-size: var(--font-body);
+  font-weight: var(--weight-medium);
+  line-height: 1.35;
+  color: var(--color-text-1);
+  @include clamp(2);
+}
+
+.drama-card__meta {
+  margin-top: 4rpx;
+  font-size: var(--font-tag);
+  color: var(--color-text-3);
+}

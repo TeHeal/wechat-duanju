@@ -1,0 +1,10 @@
+<view class="ui-nav-bar {{immersive ? 'is-immersive' : ''}} {{transparent ? 'is-transparent' : ''}}" style="padding-top:{{statusBar}}px">
+  <view class="ui-nav-bar__bar" style="height:{{barHeight}}px;padding-right:{{capsuleSpace}}px">
+    <view wx:if="{{showBack}}" class="ui-nav-bar__back" hover-class="is-pressed" bindtap="onBack" aria-role="button" aria-label="返回">
+      <ui-icon name="chevron-left" size="44rpx" />
+    </view>
+    <view class="ui-nav-bar__left"><slot name="left" /></view>
+    <view class="ui-nav-bar__title {{align === 'left' ? 'is-left' : ''}}">{{title}}<slot /></view>
+  </view>
+</view>
+<view wx:if="{{placeholder}}" style="height:{{statusBar + barHeight}}px"></view>

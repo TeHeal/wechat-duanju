@@ -1,0 +1,29 @@
+<view class="ui-skeleton ui-skeleton--{{type}} {{immersive ? 'is-immersive' : ''}}" style="{{type === 'cards' ? 'grid-template-columns: repeat(' + columns + ', 1fr)' : ''}}" aria-label="加载中">
+  <block wx:if="{{type === 'cards'}}">
+    <view wx:for="{{items}}" wx:key="*this" class="sk-card">
+      <view class="sk sk-card__cover"></view>
+      <view class="sk sk-line sk-line--m"></view>
+      <view class="sk sk-line sk-line--s"></view>
+    </view>
+  </block>
+  <block wx:elif="{{type === 'detail'}}">
+    <view class="sk-detail">
+      <view class="sk sk-detail__cover"></view>
+      <view class="sk-detail__info">
+        <view class="sk sk-line sk-line--l"></view>
+        <view class="sk sk-line sk-line--m"></view>
+        <view class="sk sk-line sk-line--s"></view>
+      </view>
+    </view>
+    <view wx:for="{{items}}" wx:key="*this" class="sk sk-line sk-line--full"></view>
+  </block>
+  <block wx:else>
+    <view wx:for="{{items}}" wx:key="*this" class="sk-row">
+      <view class="sk sk-row__thumb"></view>
+      <view class="sk-row__body">
+        <view class="sk sk-line sk-line--l"></view>
+        <view class="sk sk-line sk-line--m"></view>
+      </view>
+    </view>
+  </block>
+</view>

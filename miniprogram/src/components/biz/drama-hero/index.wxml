@@ -1,0 +1,16 @@
+<view class="drama-hero">
+  <image class="drama-hero__bg" src="{{cover}}" mode="aspectFill" />
+  <view class="drama-hero__shade"></view>
+  <view class="drama-hero__body">
+    <view class="drama-hero__cover"><ui-image src="{{cover}}" ratio="3:4" radius="l" lazy="{{false}}" /></view>
+    <view class="drama-hero__info">
+      <view class="drama-hero__title">{{title}}</view>
+      <view wx:if="{{meta}}" class="drama-hero__meta">{{meta}}</view>
+      <view wx:if="{{heat}}" class="drama-hero__heat"><ui-icon name="fire" size="26rpx" /><text>{{heat}}</text></view>
+      <view wx:if="{{tags.length}}" class="drama-hero__tags">
+        <ui-tag wx:for="{{tags}}" wx:key="*this" variant="glass">{{item}}</ui-tag>
+      </view>
+      <slot />
+    </view>
+  </view>
+</view>

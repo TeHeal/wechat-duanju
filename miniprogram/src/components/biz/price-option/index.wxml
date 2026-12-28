@@ -1,0 +1,16 @@
+<view
+  class="price-option price-option--{{tone}} {{selected ? 'is-selected' : ''}}"
+  hover-class="is-pressed"
+  hover-stay-time="80"
+  bindtap="onTap"
+  aria-role="radio"
+  aria-checked="{{selected}}"
+>
+  <view wx:if="{{tag}}" class="price-option__tag">{{tag}}</view>
+  <view wx:if="{{label}}" class="price-option__label">{{label}}</view>
+  <view class="price-option__value">
+    <text wx:if="{{prefix}}" class="price-option__prefix">{{prefix}}</text>{{value}}<text wx:if="{{unit}}" class="price-option__unit">{{unit}}</text>
+  </view>
+  <view wx:if="{{sub}}" class="price-option__sub">{{sub}}</view>
+  <view wx:if="{{selected}}" class="price-option__check"><ui-icon name="check" size="22rpx" /></view>
+</view>

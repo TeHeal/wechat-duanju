@@ -1,0 +1,25 @@
+{
+  "description": "短剧小程序。本地调试的个人设置（如不校验合法域名）放在 project.private.config.json，不提交。",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "src/",
+  "appid": "touristappid",
+  "projectname": "duanju",
+  "setting": {
+    "useCompilerPlugins": ["typescript", "sass"],
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": true,
+    "ignoreUploadUnusedFiles": true,
+    "packNpmManually": false
+  },
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  }
+}

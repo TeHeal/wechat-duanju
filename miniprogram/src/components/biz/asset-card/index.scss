@@ -1,0 +1,133 @@
+@import '../../../styles/mixins.scss';
+
+:host {
+  display: block;
+}
+
+.asset-card {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-radius: var(--radius-l);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.asset-card.is-pressed {
+  transform: scale(var(--scale-pressed));
+}
+
+.asset-card--m {
+  padding: var(--space-3);
+}
+
+.asset-card--l {
+  padding: var(--space-4) var(--space-4) var(--space-6);
+  border-radius: var(--radius-xl);
+}
+
+// 右上角一团柔光，让卡片有"通透"的层次
+.asset-card__glow {
+  position: absolute;
+  top: -80rpx;
+  right: -60rpx;
+  width: 260rpx;
+  height: 260rpx;
+  border-radius: 50%;
+  opacity: 0.55;
+  filter: blur(20rpx);
+}
+
+.asset-card--coin {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text-1);
+}
+
+.asset-card--coin .asset-card__glow {
+  background: var(--color-coin-soft);
+}
+
+.asset-card--coin .asset-card__top {
+  color: var(--color-coin);
+}
+
+.asset-card--coin .asset-card__value {
+  @include gradient-text(var(--gradient-coin));
+}
+
+.asset-card--vip {
+  background: var(--gradient-vip);
+  box-shadow: var(--shadow-float);
+  color: var(--color-on-vip);
+}
+
+.asset-card--vip .asset-card__glow {
+  background: var(--gradient-vip-gold);
+  opacity: 0.22;
+}
+
+.asset-card__top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-caption);
+}
+
+.asset-card__label {
+  font-weight: var(--weight-medium);
+}
+
+.asset-card__badge {
+  margin-left: auto;
+  padding: 4rpx 14rpx;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-vip-gold);
+  font-size: var(--font-tag);
+  color: var(--color-on-vip-gold);
+}
+
+.asset-card__value {
+  @include tabular;
+  @include ellipsis;
+  position: relative;
+  margin-top: var(--space-2);
+  font-size: var(--font-title);
+  font-weight: var(--weight-bold);
+}
+
+.asset-card--l .asset-card__value {
+  font-size: 64rpx;
+}
+
+.asset-card--vip.asset-card--m .asset-card__value {
+  font-size: var(--font-body);
+}
+
+.asset-card__sub {
+  position: relative;
+  margin-top: var(--space-1);
+  font-size: var(--font-caption);
+  opacity: 0.72;
+}
+
+.asset-card__action {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  font-size: var(--font-caption);
+  opacity: 0.8;
+}
+
+.asset-card--m .asset-card__action {
+  right: var(--space-3);
+  bottom: var(--space-3);
+}
+
+.asset-card--vip.asset-card--l .asset-card__value {
+  font-size: var(--font-title);
+}

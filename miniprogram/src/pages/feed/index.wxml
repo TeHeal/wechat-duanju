@@ -1,0 +1,73 @@
+<view class="feed">
+  <ui-nav-bar title="推荐" align="left" immersive transparent back="{{false}}" placeholder="{{false}}" />
+
+  <view wx:if="{{feed.status !== 'ready'}}" class="feed__state">
+    <ui-state
+      immersive
+      status="{{feed.status}}"
+      error="{{feed.error}}"
+      empty-icon="play"
+      empty-title="还没有推荐片段"
+      empty-hint="精彩短剧都在剧场，挑一部开始追吧"
+      empty-action-text="去剧场"
+      bind:retry="onRetry"
+      bind:action="onGoTheater"
+    />
+  </view>
+
+  <swiper wx:else class="feed__swiper" vertical duration="300" current="{{current}}" bindchange="onChange">
+    <swiper-item wx:for="{{feed.items}}" wx:key="id">
+      <!-- 只渲染当前条和相邻两条：远处的条目不下载封面、不建组件，越刷越多也不变重 -->
+      <view wx:if="{{index >= current - 1 && index <= current + 1}}" class="clip" bindtap="onTogglePlay">
+        <video
+          wx:if="{{index === current && item.videoUrl}}"
+          id="v-{{item.id}}"
+          class="clip__media"
+          src="{{item.videoUrl}}"
+          poster="{{item.posterUrl}}"
+          object-fit="cover"
+          autoplay
+          loop
+          controls="{{false}}"
+          show-center-play-btn="{{false}}"
+          show-fullscreen-btn="{{false}}"
+          show-play-btn="{{false}}"
+          enable-progress-gesture="{{false}}"
+          bindplay="onVideoPlay"
+          bindtimeupdate="onTimeUpdate"
+        />
+        <image wx:else class="clip__media" src="{{item.posterUrl}}" mode="aspectFill" lazy-load />
+        <view class="clip__scrim"></view>
+
+        <view wx:if="{{paused && index === current}}" class="clip__paused"><ui-icon name="play-fill" size="140rpx" /></view>
+
+        <!-- 右侧操作 -->
+        <view class="rail" catchtap="noop">
+          <view class="rail__cover" data-id="{{item.drama.id}}" catchtap="onDetail" aria-role="link" aria-label="剧目详情">
+            <ui-image src="{{item.drama.coverUrl}}" ratio="3:4" radius="s" lazy="{{false}}" />
+          </view>
+          <follow-button immersive following="{{followed[item.drama.id]}}" size="64rpx" data-id="{{item.drama.id}}" bind:toggle="onFollow" />
+          <button class="rail__share" open-type="share" data-id="{{item.drama.id}}" catchtap="noop" hover-class="is-pressed" aria-label="分享">
+            <ui-icon name="share" size="64rpx" />
+            <text>分享</text>
+          </button>
+        </view>
+
+        <!-- 底部信息 -->
+        <view class="info">
+          <view class="info__title">{{item.drama.title}}</view>
+          <view class="info__ep">第{{item.episodeNo}}集 · {{item.drama.episodesText}}<view wx:if="{{item.drama.badgeText}}" class="info__badge"><ui-tag variant="glass">{{item.drama.badgeText}}</ui-tag></view></view>
+          <view class="info__desc">{{item.description}}</view>
+          <view class="info__watch" hover-class="is-pressed" data-id="{{item.drama.id}}" catchtap="onWatch" aria-role="button">
+            <ui-icon name="play-fill" size="32rpx" />
+            <text class="info__watch-text">看全集 · {{item.drama.episodesText}}</text>
+            <ui-icon name="chevron-right" size="32rpx" />
+          </view>
+        </view>
+
+        <view wx:if="{{index === current && item.videoUrl}}" class="clip__progress"><view class="clip__bar" style="width:{{progress}}%"></view></view>
+      </view>
+      <view wx:else class="clip"></view>
+    </swiper-item>
+  </swiper>
+</view>

@@ -1,0 +1,1 @@
+{"component": true, "usingComponents": {"ui-skeleton": "../ui-skeleton/index", "ui-spinner": "../ui-spinner/index", "ui-error": "../ui-error/index", "ui-empty": "../ui-empty/index"}}

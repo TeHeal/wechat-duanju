@@ -1,0 +1,14 @@
+<view class="asset-card asset-card--{{theme}} asset-card--{{size}}" hover-class="{{clickable ? 'is-pressed' : 'none'}}" hover-stay-time="80" bindtap="onTap">
+  <view class="asset-card__glow"></view>
+  <view class="asset-card__top">
+    <ui-icon wx:if="{{icon}}" name="{{icon}}" size="{{size === 'l' ? '40rpx' : '32rpx'}}" />
+    <text class="asset-card__label">{{label}}</text>
+    <text wx:if="{{badge}}" class="asset-card__badge">{{badge}}</text>
+  </view>
+  <view class="asset-card__value">{{value}}</view>
+  <view wx:if="{{sub}}" class="asset-card__sub">{{sub}}</view>
+  <slot />
+  <view wx:if="{{actionText}}" class="asset-card__action" catchtap="onAction" aria-role="button">
+    <text>{{actionText}}</text><ui-icon name="chevron-right" size="26rpx" />
+  </view>
+</view>

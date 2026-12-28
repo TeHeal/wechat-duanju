@@ -1,0 +1,14 @@
+<scroll-view class="ui-tabs {{immersive ? 'is-immersive' : ''}}" scroll-x enable-flex show-scrollbar="{{false}}" scroll-into-view="tab-{{active}}" scroll-with-animation>
+  <view class="ui-tabs__row">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      id="tab-{{index}}"
+      class="ui-tabs__item {{index === active ? 'is-active' : ''}}"
+      data-index="{{index}}"
+      bindtap="onTap"
+      aria-role="tab"
+      aria-selected="{{index === active}}"
+    >{{item.label}}</view>
+  </view>
+</scroll-view>

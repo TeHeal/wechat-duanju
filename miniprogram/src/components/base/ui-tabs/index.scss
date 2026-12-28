@@ -1,0 +1,54 @@
+.ui-tabs {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.ui-tabs__row {
+  display: flex;
+  padding: 0 var(--space-2);
+}
+
+.ui-tabs__item {
+  position: relative;
+  flex-shrink: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-body);
+  color: var(--color-text-3);
+  transition: color var(--duration-fast), font-size var(--duration-normal) var(--ease-out);
+}
+
+.ui-tabs__item.is-active {
+  color: var(--color-text-1);
+  font-size: var(--font-headline);
+  font-weight: var(--weight-bold);
+}
+
+.ui-tabs__item.is-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4rpx;
+  width: 40rpx;
+  height: 8rpx;
+  margin-left: -20rpx;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-brand);
+  animation: tab-in var(--duration-normal) var(--ease-spring);
+}
+
+@keyframes tab-in {
+  from {
+    transform: scaleX(0.3);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.ui-tabs.is-immersive .ui-tabs__item {
+  color: var(--immersive-text-3);
+}
+
+.ui-tabs.is-immersive .ui-tabs__item.is-active {
+  color: var(--immersive-text-1);
+}

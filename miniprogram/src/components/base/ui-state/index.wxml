@@ -1,0 +1,11 @@
+<block wx:if="{{cur === 'loading'}}">
+  <ui-skeleton wx:if="{{skeleton}}" type="{{skeleton}}" count="{{skeletonCount}}" columns="{{skeletonColumns}}" immersive="{{immersive}}" />
+  <view wx:else class="ui-state {{compact ? 'is-compact' : ''}}"><ui-spinner /></view>
+</block>
+<view wx:elif="{{cur === 'error'}}" class="ui-state {{compact ? 'is-compact' : ''}}">
+  <ui-error error="{{err}}" compact="{{compact}}" immersive="{{immersive}}" bind:retry="onRetry" />
+</view>
+<view wx:elif="{{cur === 'empty'}}" class="ui-state {{compact ? 'is-compact' : ''}}">
+  <ui-empty icon="{{emptyIcon}}" title="{{emptyTitle}}" hint="{{emptyHint}}" action-text="{{emptyActionText}}" action-type="primary" compact="{{compact}}" immersive="{{immersive}}" bind:action="onAction" />
+</view>
+<block wx:else><slot /></block>

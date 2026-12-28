@@ -1,0 +1,12 @@
+<view
+  class="follow-button {{immersive ? 'is-immersive' : ''}} {{following ? 'is-on' : ''}}"
+  hover-class="is-pressed"
+  catchtap="onTap"
+  aria-role="button"
+  aria-label="{{following ? '取消追剧' : '追剧'}}"
+>
+  <view class="follow-button__icon {{pop ? 'is-pop' : ''}}">
+    <ui-icon name="{{following ? 'follow-fill' : 'follow'}}" size="{{size}}" gradient="{{following && !immersive}}" />
+  </view>
+  <text class="follow-button__text">{{following ? '已追' : '追剧'}}</text>
+</view>

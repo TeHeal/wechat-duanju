@@ -1,0 +1,46 @@
+@import '../../../styles/mixins.scss';
+
+.help__body {
+  padding: var(--space-3) var(--page-gutter) var(--space-4);
+}
+
+.faqs {
+  @include card;
+  overflow: hidden;
+}
+
+.faq + .faq {
+  border-top: 1rpx solid var(--color-line);
+}
+
+// 展开时箭头转向下（ui-cell 自带箭头不能旋转，所以关掉自带的，放在右侧插槽里）
+.faq__arrow {
+  display: flex;
+  color: var(--color-text-4);
+  transition: transform var(--duration-normal) var(--ease-spring);
+}
+
+.faq.is-open .faq__arrow {
+  transform: rotate(90deg);
+  color: var(--color-primary);
+}
+
+// 答案与问题文字左对齐：卡片内边距 + 图标宽度 + 图标右边距
+.faq__a {
+  padding: 0 var(--space-4) var(--space-4) calc(var(--space-4) + 64rpx + var(--space-3));
+  font-size: var(--font-caption);
+  line-height: 1.75;
+  color: var(--color-text-2);
+}
+
+.help__tip {
+  margin-top: var(--space-4);
+  text-align: center;
+  font-size: var(--font-caption);
+  color: var(--color-text-3);
+}
+
+.help__contact {
+  flex: 1;
+  min-width: 0;
+}

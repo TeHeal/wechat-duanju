@@ -1,0 +1,60 @@
+<view class="tab-page theater">
+  <ui-nav-bar title="剧场" align="left" back="{{false}}" />
+  <view class="theater__search">
+    <ui-search-bar readonly placeholder="搜索剧名、题材" bind:press="onSearch" />
+  </view>
+
+  <!-- 轮播：模糊封面做底，左封面右信息，信息用玻璃标签 -->
+  <view wx:if="{{banners.length}}" class="theater__banner-wrap">
+    <swiper class="theater__banner" circular autoplay interval="5000" duration="400" previous-margin="32rpx" next-margin="32rpx" bindchange="onBannerChange">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <view class="banner {{index === bannerIndex ? 'is-current' : ''}}" hover-class="is-pressed" hover-stay-time="80" data-id="{{item.id}}" bindtap="onBannerTap" aria-role="link" aria-label="{{item.title}}">
+          <image class="banner__bg" src="{{item.coverUrl}}" mode="aspectFill" />
+          <view class="banner__shade"></view>
+          <view class="banner__cover"><ui-image src="{{item.coverUrl}}" ratio="3:4" radius="l" lazy="{{false}}" /></view>
+          <view class="banner__info">
+            <view class="banner__title">{{item.title}}</view>
+            <view class="banner__tags">
+              <ui-tag wx:if="{{item.badgeText}}" tone="{{item.badge}}" variant="solid">{{item.badgeText}}</ui-tag>
+              <ui-tag wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" variant="glass">{{tag}}</ui-tag>
+            </view>
+            <view class="banner__meta">{{item.episodesText}} · {{item.heatText}}热度</view>
+            <view class="banner__cta"><ui-icon name="play-fill" size="28rpx" /><text>立即观看</text></view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+    <view class="theater__dots">
+      <view wx:for="{{banners}}" wx:key="id" class="theater__dot {{index === bannerIndex ? 'is-active' : ''}}"></view>
+    </view>
+  </view>
+  <ui-error wx:elif="{{headError}}" compact error="{{headError}}" bind:retry="loadHead" />
+
+  <view class="theater__filters">
+    <ui-tabs tabs="{{tabs}}" active="{{active}}" bind:change="onTabChange" />
+    <scroll-view wx:if="{{categories.length}}" class="theater__chips" scroll-x show-scrollbar="{{false}}">
+      <ui-chip class="theater__chip" active="{{category === ''}}" data-key="" bind:press="onCategory">全部</ui-chip>
+      <ui-chip wx:for="{{categories}}" wx:key="key" class="theater__chip" active="{{category === item.key}}" data-key="{{item.key}}" bind:press="onCategory">{{item.name}}</ui-chip>
+    </scroll-view>
+  </view>
+
+  <ui-state
+    status="{{list.status}}"
+    error="{{list.error}}"
+    skeleton="{{tabs[active].key === 'ranking' ? 'rows' : 'cards'}}"
+    skeleton-count="{{6}}"
+    skeleton-columns="{{3}}"
+    empty-icon="theater"
+    empty-title="这里还没有剧"
+    empty-hint="换个分类看看吧"
+    bind:retry="onRetry"
+  >
+    <view wx:if="{{tabs[active].key === 'ranking'}}" class="theater__rank">
+      <drama-row wx:for="{{list.items}}" wx:key="id" drama="{{item}}" rank="{{index + 1}}" />
+    </view>
+    <view wx:else class="theater__grid">
+      <drama-card wx:for="{{list.items}}" wx:key="id" drama="{{item}}" />
+    </view>
+    <ui-list-footer state="{{list.footer}}" bind:retry="onRetry" />
+  </ui-state>
+</view>

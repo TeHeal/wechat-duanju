@@ -1,0 +1,70 @@
+@import '../styles/tokens.scss';
+
+// TabBar 不在页面树里，拿不到 page 上的变量，这里单独引入
+:host {
+  @include tokens;
+}
+
+.tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  display: flex;
+  height: var(--tabbar-height);
+  padding-bottom: var(--safe-bottom);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+  box-shadow: 0 -1rpx 0 var(--color-line), var(--shadow-soft);
+}
+
+.tab-bar__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-3);
+}
+
+.tab-bar__item.is-selected {
+  color: var(--color-primary);
+}
+
+.tab-bar__icon {
+  display: flex;
+}
+
+.tab-bar__icon.is-active {
+  animation: tab-pop var(--duration-normal) var(--ease-spring);
+}
+
+@keyframes tab-pop {
+  from {
+    transform: scale(0.8);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.tab-bar__text {
+  margin-top: 4rpx;
+  font-size: var(--font-tag);
+  font-weight: var(--weight-medium);
+}
+
+.tab-bar.is-immersive {
+  background: var(--immersive-bg);
+  box-shadow: none;
+}
+
+.tab-bar.is-immersive .tab-bar__item {
+  color: var(--immersive-text-3);
+}
+
+.tab-bar.is-immersive .tab-bar__item.is-selected {
+  color: var(--immersive-text-1);
+}

@@ -1,0 +1,36 @@
+.ui-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.ui-section-header__main {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ui-section-header__title {
+  font-size: var(--font-headline);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-1);
+}
+
+.ui-section-header__hint {
+  font-size: var(--font-caption);
+  color: var(--color-text-3);
+}
+
+.ui-section-header__action {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  font-size: var(--font-caption);
+  color: var(--color-text-3);
+}
+
+.ui-section-header__action.is-pressed {
+  opacity: var(--opacity-pressed);
+}
